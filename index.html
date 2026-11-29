@@ -329,6 +329,41 @@
     .pgprint{animation:none;clip-path:none}
     .toner b::after{animation:none}
   }
+
+  /* ===== Print online: header pill, hero button, phone bar, feature band ===== */
+  .btn-print{background:var(--magenta);color:#fff;box-shadow:0 6px 18px rgba(224,33,138,.38)}
+  .btn-print svg{width:22px;height:22px}
+  .nav-print{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700;font-size:.88rem;background:var(--magenta);color:#fff;padding:.42rem .95rem;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(224,33,138,.3)}
+  .nav-print svg{width:17px;height:17px}
+  .nav-print:hover{filter:brightness(1.07)}
+  .logo{white-space:nowrap}
+  @media(max-width:420px){.nav-print{font-size:.78rem;padding:.4rem .7rem}.nav-print svg{display:none}.logo{font-size:1rem;gap:.45rem}.logo-dots i{width:8px;height:8px}.nav-right{gap:.45rem}.lang-toggle{padding:.33rem .7rem;font-size:.8rem}.nav{padding:.7rem .9rem}}
+  .hero .btn-print{font-size:1.05rem;padding:.95rem 1.7rem}
+  .hero-perks{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1.1rem;font-size:.9rem;font-weight:600;color:var(--gray)}
+  .hero-perks li::before{content:"✓";color:#2E9A50;font-weight:800;margin-right:.35rem}
+  .mbar{display:none}
+  @media(max-width:700px){
+    .mbar{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(251,250,246,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(22,22,22,.08)}
+    .mbar-print{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-weight:700;font-size:1rem;background:var(--magenta);color:#fff;border-radius:999px;padding:.85rem 1rem;box-shadow:0 6px 16px rgba(224,33,138,.38)}
+    .mbar-print svg{width:22px;height:22px}
+    .mbar-wa{flex:0 0 52px;display:flex;align-items:center;justify-content:center;background:#25D366;border-radius:50%;height:52px}
+    .mbar-wa svg{width:28px;height:28px}
+    .wa-fab{display:none}
+    body{padding-bottom:78px}
+  }
+  .op-band{max-width:1000px;margin:0 auto;display:grid;gap:1.5rem;align-items:center;grid-template-columns:1fr;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.6rem 1.4rem;box-shadow:6px 6px 0 var(--magenta);position:relative;overflow:hidden}
+  @media(min-width:760px){.op-band{grid-template-columns:1.25fr .75fr;padding:2.2rem 2.4rem}}
+  .op-new{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px;margin-bottom:.7rem}
+  body[data-lang="gu"] .op-new{letter-spacing:0;text-transform:none}
+  .op-band .sec-title{margin-bottom:1rem;font-size:clamp(1.5rem,3.6vw,2.2rem)}
+  .op-steps{list-style:none;counter-reset:s;display:grid;gap:.6rem;margin:0 0 1.3rem}
+  .op-steps li{counter-increment:s;display:flex;gap:.75rem;align-items:flex-start;font-weight:600;line-height:1.4}
+  .op-steps li::before{content:counter(s);flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  .op-steps li:last-child::before{background:var(--magenta)}
+  .op-note{margin-top:.9rem;font-size:.85rem;color:var(--gray)}
+  .op-art{display:flex;justify-content:center}
+  .pm{width:min(190px,60vw);height:auto;filter:drop-shadow(0 12px 22px rgba(22,22,22,.25));transform:rotate(3deg)}
+  .op-band .btn-print{font-size:1.05rem;padding:.95rem 1.7rem}
 </style>
 </head>
 <body data-lang="gu">
@@ -342,6 +377,7 @@
       Sona Xerox
     </a>
     <div class="nav-right">
+      <a class="nav-print" href="/print/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z" fill="currentColor" fill-opacity=".15"/></svg><span data-gu="ઓનલાઇન પ્રિન્ટ" data-en="Print online">ઓનલાઇન પ્રિન્ટ</span></a>
       <a class="nav-call" href="tel:+917778805780">📞 77788 05780</a>
       <button class="lang-toggle" id="langBtn" aria-label="Switch language">English</button>
     </div>
@@ -360,6 +396,7 @@
       </h1>
       <p class="hero-sub" data-gu="ઝેરોક્ષ, કલર પ્રિન્ટિંગ, લેમિનેશન, PVC કાર્ડ, પાસપોર્ટ ફોટા, સ્પાઇરલ બાઇન્ડિંગ અને રબર સ્ટેમ્પ - બધું એક જ દુકાનમાં. WhatsApp પર ફાઇલ મોકલો, પ્રિન્ટ તૈયાર!" data-en="Xerox, colour printing, lamination, PVC cards, passport photos, spiral binding and rubber stamps - all under one roof. Send your file on WhatsApp, your print is ready!">ઝેરોક્ષ, કલર પ્રિન્ટિંગ, લેમિનેશન, PVC કાર્ડ, પાસપોર્ટ ફોટા, સ્પાઇરલ બાઇન્ડિંગ અને રબર સ્ટેમ્પ - બધું એક જ દુકાનમાં. WhatsApp પર ફાઇલ મોકલો, પ્રિન્ટ તૈયાર!</p>
       <div class="hero-cta">
+        <a class="btn btn-print" href="/print/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z" fill="currentColor" fill-opacity=".15"/></svg><span data-gu="ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો" data-en="Order print online">ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો</span></a>
         <a class="btn btn-wa" href="https://wa.me/917778805780?text=Hello%20Sona%20Xerox%2C%20mare%20print%20karavvi%20che." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.3 0 .5s-.2.4-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
           <span data-gu="WhatsApp પર ઓર્ડર કરો" data-en="Order on WhatsApp">WhatsApp પર ઓર્ડર કરો</span>
@@ -369,6 +406,7 @@
           <span data-gu="કૉલ કરો" data-en="Call now">કૉલ કરો</span>
         </a>
       </div>
+      <ul class="hero-perks"><li data-gu="લાઇન નહીં, રાહ નહીં" data-en="No line, no waiting">લાઇન નહીં, રાહ નહીં</li><li data-gu="ફોનથી જાતે મોકલો" data-en="Send it yourself">ફોનથી જાતે મોકલો</li><li data-gu="પૈસા દુકાને ચૂકવો" data-en="Pay at the shop">પૈસા દુકાને ચૂકવો</li></ul>
     </div>
 
     <!-- animated photocopier -->
@@ -403,6 +441,24 @@
         </div>
         <div class="caster l"></div><div class="caster r"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ONLINE PRINT -->
+  <section id="print-online">
+    <div class="op-band reveal">
+      <div class="op-text">
+        <p class="op-new" data-gu="નવું" data-en="New">નવું</p>
+        <h2 class="sec-title" data-gu="ઓનલાઇન પ્રિન્ટ — લાઇનમાં ઊભા રહેવાની જરૂર નથી" data-en="Print online — no need to stand in line">ઓનલાઇન પ્રિન્ટ — લાઇનમાં ઊભા રહેવાની જરૂર નથી</h2>
+        <ol class="op-steps">
+          <li data-gu="તમારી PDF કે ફોટો પસંદ કરો" data-en="Choose your PDF or photo">તમારી PDF કે ફોટો પસંદ કરો</li>
+          <li data-gu="પેજ, રંગ અને કોપી જાતે નક્કી કરો" data-en="Pick pages, colour and copies yourself">પેજ, રંગ અને કોપી જાતે નક્કી કરો</li>
+          <li data-gu="“મોકલો” દબાવો — ટોકન લઈ દુકાને આવો" data-en="Press Send — come to the shop with your token">“મોકલો” દબાવો — ટોકન લઈ દુકાને આવો</li>
+        </ol>
+        <div class="hero-cta"><a class="btn btn-print" href="/print/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z" fill="currentColor" fill-opacity=".15"/></svg><span data-gu="ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો" data-en="Order print online">ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો</span></a></div>
+        <p class="op-note" data-gu="પૈસા દુકાને ચૂકવવાના • તમારી ફાઇલ મોકલો ત્યાં સુધી ફોનમાં જ રહે છે" data-en="Pay at the shop • Your file stays on your phone until you send">પૈસા દુકાને ચૂકવવાના • તમારી ફાઇલ મોકલો ત્યાં સુધી ફોનમાં જ રહે છે</p>
+      </div>
+      <div class="op-art"><svg class="pm" viewBox="0 0 220 400" role="img" aria-label="The print page on a phone"><rect x="6" y="6" width="208" height="388" rx="30" fill="#161616"/><rect x="16" y="22" width="188" height="356" rx="20" fill="#fff"/><rect x="16" y="22" width="188" height="12" fill="#00A3C4"/><rect x="60" y="22" width="47" height="12" fill="#E0218A"/><rect x="107" y="22" width="47" height="12" fill="#FFC400"/><rect x="154" y="22" width="50" height="12" fill="#161616"/><circle cx="34" cy="56" r="5" fill="#00A3C4"/><circle cx="44" cy="56" r="5" fill="#E0218A"/><text x="58" y="61" font-family="Arial" font-weight="800" font-size="13" fill="#161616">Sona Xerox</text><rect x="28" y="80" width="164" height="70" rx="12" fill="#F5F5F3" stroke="#2E9A50" stroke-width="2"/><rect x="38" y="94" width="32" height="32" rx="8" fill="#DDF1E3"/><rect x="80" y="98" width="86" height="8" rx="4" fill="#2E9A50"/><rect x="80" y="114" width="56" height="6" rx="3" fill="#B9B6AC"/><rect x="28" y="164" width="78" height="46" rx="10" fill="#161616"/><rect x="114" y="164" width="78" height="46" rx="10" fill="#F5F5F3" stroke="#DEDCD5"/><rect x="28" y="222" width="78" height="46" rx="10" fill="#161616"/><rect x="114" y="222" width="78" height="46" rx="10" fill="#F5F5F3" stroke="#DEDCD5"/><rect x="28" y="282" width="164" height="36" rx="10" fill="#FFF5FA" stroke="#E0218A" stroke-width="2"/><rect x="40" y="296" width="50" height="8" rx="4" fill="#B9B6AC"/><rect x="150" y="294" width="32" height="12" rx="4" fill="#E0218A"/><rect x="28" y="332" width="164" height="32" rx="16" fill="#E0218A"/></svg></div>
     </div>
   </section>
 
@@ -480,6 +536,8 @@
     <span data-gu="ઝડપી સેવા • સસ્તા ભાવ • ૨૫ વર્ષનો વિશ્વાસ" data-en="Fast service • Lowest rates • 25 years of trust">ઝડપી સેવા • સસ્તા ભાવ • ૨૫ વર્ષનો વિશ્વાસ</span>
   </div>
 </footer>
+
+<div class="mbar"><a class="mbar-print" href="/print/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z" fill="currentColor" fill-opacity=".15"/></svg><span data-gu="ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો" data-en="Order print online">ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો</span></a><a class="mbar-wa" href="https://wa.me/917778805780?text=Hello%20Sona%20Xerox%2C%20mare%20print%20karavvi%20che." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.3 0 .5s-.2.4-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div>
 
 <a class="wa-fab" href="https://wa.me/917778805780?text=Hello%20Sona%20Xerox%2C%20mare%20print%20karavvi%20che." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.3 0 .5s-.2.4-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>

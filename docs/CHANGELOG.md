@@ -2,6 +2,9 @@
 
 Newest first. Dates come from git where the file is in the repository, otherwise from when the work was done.
 
+## 2026-11-29 — Main page: "Print online" entry points
+* The main page now links to `/print/`: a pink **ઓનલાઇન પ્રિન્ટ** button in the header, **ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો** as the hero's first button (with three short promises), a **feature band** ("no need to stand in line", 3 steps, phone picture) between the hero and *Our services*, and on phones a **bottom bar** (print online + WhatsApp) that replaces the floating WhatsApp bubble. Gujarati and English. New suite `test_home_print_button`.
+
 ## 2026-11-15 — `/print/` token keepsake
 * **After ordering:** a green *WhatsApp પર ટોકન મોકલો* button opens a chat with the shop (77788 05780) with a ready Gujarati message (token, pages, colour, sides, copies, amount, mobile) — the customer only taps Send, and the shop learns that an order was placed. *ટોકન ફોટો સેવ કરો* makes a picture of the token (phone share sheet, or a download on a computer).
 * **Recent orders:** the last 5 orders (up to 7 days) are listed at the top of the page on that phone, so a forgotten token can be found. Stored only on the phone (`localStorage`), nothing new is sent to the backend.
