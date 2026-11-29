@@ -55,7 +55,8 @@ CLEANUP_HOURS = 24
 # Sound + Windows message when an order has been printed (so the shop notices it).
 # Sound plays through the PC's default speaker (e.g. the Bluetooth speaker). Set to false to switch off.
 SOUND = True
-NOTIFY = True
+NOTIFY = True           # a big pop-up window in the bottom-right corner (green = printed, red = failed). Click it to close.
+NOTIFY_SECONDS = 40     # it closes by itself after this many seconds
 SOUND_REPEAT = 2        # plays the sound this many times (a Bluetooth speaker often misses the first moment of a sound)
 
 # Only ONE listener may run on this PC (a second copy would print every order twice).
@@ -82,7 +83,7 @@ def _load_local_config():
         sys.exit(1)
     g = globals()
     for key in ("BACKEND_URL", "SECRET", "PRINTER_BW", "PRINTER_COLOR", "SUMATRA_PATH",
-                "POLL_SECONDS", "CLEANUP_HOURS", "ORDERS_DIR", "LOCK_PORT", "SOUND", "NOTIFY", "SOUND_REPEAT"):
+                "POLL_SECONDS", "CLEANUP_HOURS", "ORDERS_DIR", "LOCK_PORT", "SOUND", "NOTIFY", "SOUND_REPEAT", "NOTIFY_SECONDS"):
         if key in data:
             g[key] = data[key]
 
@@ -173,31 +174,86 @@ def _play(kind):
         time.sleep(0.5)
 
 
+# A big pop-up window (not a Windows notification): it does not depend on Focus assist / notification settings,
+# stays on top until clicked (or NOTIFY_SECONDS), and is green for "printed", red for "failed".
+POPUP_SCRIPT = r"""
+import os, sys, traceback
+try:
+    import tkinter as tk
+    title, body, ok = os.environ["SX_TITLE"], os.environ["SX_BODY"], os.environ.get("SX_KIND") == "ok"
+    secs, slot = int(os.environ.get("SX_SECONDS", "40")), int(os.environ.get("SX_SLOT", "0"))
+    bg = "#1b7f3b" if ok else "#c0261b"
+    root = tk.Tk()
+    root.title("Sona Xerox")
+    root.configure(bg=bg)
+    root.attributes("-topmost", True)
+    root.resizable(False, False)
+    tk.Label(root, text=title, font=("Nirmala UI", 22, "bold"), fg="white", bg=bg, padx=30).pack(pady=(24, 6))
+    tk.Label(root, text=body, font=("Nirmala UI", 16), fg="white", bg=bg, padx=30).pack(pady=(0, 10))
+    tk.Label(root, text="(click anywhere to close)", font=("Segoe UI", 10), fg="#e8e8e8", bg=bg).pack(pady=(0, 14))
+    root.update_idletasks()
+    w, h = root.winfo_reqwidth(), root.winfo_reqheight()
+    root.geometry("+%d+%d" % (max(0, root.winfo_screenwidth() - w - 24), max(0, root.winfo_screenheight() - h - 70 - slot * (h + 12))))
+    root.bind("<Button-1>", lambda e: root.destroy())
+    for child in root.winfo_children():
+        child.bind("<Button-1>", lambda e: root.destroy())
+    root.after(secs * 1000, root.destroy)
+    root.mainloop()
+except Exception:
+    try:
+        with open(os.path.join(os.environ.get("SX_DIR", "."), "alert-error.log"), "a", encoding="utf-8") as fh:
+            fh.write(traceback.format_exc() + "\n")
+    except Exception:
+        pass
+"""
+_popup_slot = 0
+
+
+def _popup(title, body, ok):
+    global _popup_slot
+    import tkinter  # noqa: F401  (if Python has no tkinter, the caller falls back to the balloon)
+    env = dict(os.environ, SX_TITLE=title, SX_BODY=body, SX_KIND="ok" if ok else "error", SX_SECONDS=str(NOTIFY_SECONDS),
+               SX_SLOT=str(_popup_slot % 3), SX_DIR=os.path.dirname(os.path.abspath(__file__)))
+    _popup_slot += 1
+    exe = sys.executable or "pythonw"
+    subprocess.Popen([exe, "-c", POPUP_SCRIPT], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     creationflags=0x08000000 if os.name == "nt" else 0)            # no console window
+
+
 def _toast(title, body):
+    """Old-style Windows balloon message (only used if Python has no tkinter)."""
     script = ("Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; "
               "$n = New-Object System.Windows.Forms.NotifyIcon; $n.Icon = [System.Drawing.SystemIcons]::Information; "
-              "$n.Visible = $true; $n.ShowBalloonTip(12000, $env:SX_TITLE, $env:SX_BODY, [System.Windows.Forms.ToolTipIcon]::Info); "
+              "$n.Visible = $true; Start-Sleep -Milliseconds 800; "
+              "$n.ShowBalloonTip(12000, $env:SX_TITLE, $env:SX_BODY, [System.Windows.Forms.ToolTipIcon]::Info); "
               "Start-Sleep -Seconds 13; $n.Dispose()")
     env = dict(os.environ, SX_TITLE=title, SX_BODY=body)
     subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", script], env=env,
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)   # no console window
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
 
 
 def alert(order, ok=True):
-    """Never lets a sound/notification problem stop the printing."""
+    """Never lets a sound/notification problem stop the printing. Returns the sound thread (or None)."""
+    th = None
     try:
         title_fmt, body = alert_text(order, ok)
         title = title_fmt % order.get("token")
         if os.name != "nt":
-            log("  [alert] %s — %s (sound + Windows message play on the shop PC)" % (title, body))
-            return
+            log("  [alert] %s — %s (sound + pop-up play on the shop PC)" % (title, body))
+            return None
         if SOUND:
-            threading.Thread(target=lambda: _safe(_play, "ok" if ok else "error"), daemon=True).start()
+            th = threading.Thread(target=lambda: _safe(_play, "ok" if ok else "error"), daemon=True)
+            th.start()
         if NOTIFY:
-            _safe(_toast, title, body)
+            try:
+                _popup(title, body, ok)
+            except ImportError:
+                log("  Python has no tkinter - using the small Windows balloon message instead")
+                _safe(_toast, title, body)
         log("  [alert] %s — %s" % (title, body))
     except Exception as ex:
         log("  alert failed (printing is not affected): %s" % ex)
+    return th
 
 
 def _safe(fn, *a):
@@ -382,5 +438,20 @@ def main():
             return
 
 
+def test_alert(kind):
+    """python listener.py --test-alert [error]   — tries the sound + pop-up without touching any order."""
+    ok = kind != "error"
+    print("Testing the alert (%s). You should HEAR the tune and SEE a pop-up in the bottom-right corner." % ("printed" if ok else "failed"))
+    print("Settings: SOUND=%s  NOTIFY=%s  SOUND_REPEAT=%s" % (SOUND, NOTIFY, SOUND_REPEAT))
+    th = alert({"token": "TEST", "pages": 3, "color": "Colour", "side": "Single", "copies": 1}, ok)
+    if th is not None:
+        th.join(timeout=20)
+    time.sleep(2)
+    print("Done. If the tune played but there was no pop-up, open alert-error.log in this folder.")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--test-alert":
+        test_alert(sys.argv[2] if len(sys.argv) > 2 else "ok")
+    else:
+        main()

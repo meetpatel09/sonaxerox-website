@@ -127,5 +127,21 @@ printed = (d / "printed.log").read_text().splitlines()
 rep.check("after a restart it still does not print again, and tells the backend once it works", len(printed) == 1 and State.done == ["S402"], (len(printed), State.done))
 rep.check("no alert is repeated for an order that is only being re-reported (no second sound)", (d / "listener.log").read_text().count("[alert] નવો ઓર્ડર S402") == 1)
 
+# ---- the pop-up + test-alert (the sound / window themselves only run on Windows) ----
+d = Path(tempfile.mkdtemp()); shutil.copy(REPO / "shop-pc/listener.py", d / "listener.py")
+r = subprocess.run([sys.executable, "listener.py", "--test-alert"], cwd=d, capture_output=True, text=True, timeout=60)
+lg = (d / "listener.log").read_text() if (d / "listener.log").exists() else ""
+rep.check("'listener.py --test-alert' works without any settings and logs a Gujarati alert", r.returncode == 0 and "You should HEAR the tune" in r.stdout and "[alert] નવો ઓર્ડર TEST પ્રિન્ટ થયો — 3 પેજ · કલર · એક બાજુ · 1 કોપી" in lg, r.stdout[-200:])
+r = subprocess.run([sys.executable, "listener.py", "--test-alert", "error"], cwd=d, capture_output=True, text=True, timeout=60)
+lg = (d / "listener.log").read_text()
+rep.check("'--test-alert error' tests the failed-print alert", r.returncode == 0 and "[alert] ઓર્ડર TEST પ્રિન્ટ ન થયો — તપાસો!" in lg)
+import importlib.util
+_sp = importlib.util.spec_from_file_location("listener_mod", REPO / "shop-pc/listener.py"); _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
+try:
+    compile(_m.POPUP_SCRIPT, "popup", "exec"); popup_ok = True
+except SyntaxError as ex:
+    popup_ok = False
+rep.check("the pop-up window script is valid Python (it is started as a separate small program)", popup_ok and "tkinter" in _m.POPUP_SCRIPT and "-topmost" in _m.POPUP_SCRIPT)
+rep.check("test-alert.bat exists for the shop PC", (REPO / "shop-pc/test-alert.bat").exists() and "--test-alert" in (REPO / "shop-pc/test-alert.bat").read_text())
 srv.shutdown()
 sys.exit(rep.finish())

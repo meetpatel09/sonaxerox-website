@@ -29,3 +29,4 @@ Thumbs.db
 # --- local development ---
 .venv
 .claude/settings.local.json
+shop-pc/alert-error.log
