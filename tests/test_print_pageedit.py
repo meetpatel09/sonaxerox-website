@@ -88,6 +88,13 @@ with browser() as b:
         const z=document.getElementById('dropZone'); z.dispatchEvent(new DragEvent('dragover',{dataTransfer:dt,bubbles:true,cancelable:true}));
         z.dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true})); }""",
                __import__("base64").b64encode(open(fx("p6.pdf"), "rb").read()).decode())
+    p.wait_for_function("document.getElementById('dropText').textContent.trim()==='2 ફાઇલ'", timeout=15000)
+    rep.check("dropping a PDF while a file is already chosen ADDS it to the order (2 files, 12 pages)", txt(p, "#dropText") == "2 ફાઇલ" and txt(p, "#dropSub").startswith("12 પેજ"))
+    p.reload(); p.wait_for_timeout(400)
+    p.evaluate("""async (b64)=>{ const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+        const dt=new DataTransfer(); dt.items.add(new File([u],'dropped.pdf',{type:'application/pdf'}));
+        document.getElementById('dropZone').dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true})); }""",
+               __import__("base64").b64encode(open(fx("p6.pdf"), "rb").read()).decode())
     p.wait_for_function("document.getElementById('dropText').textContent.trim()==='dropped.pdf'", timeout=15000)
     rep.check("dropping a PDF on the upload box loads it", txt(p, "#dropText") == "dropped.pdf" and txt(p, "#dropSub").startswith("6 પેજ"))
     ctx.close()

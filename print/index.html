@@ -456,6 +456,22 @@
   .pe-actions .link-btn{white-space:nowrap;}
   .pe-root.busy .pe-card{cursor:progress;}
 
+  /* ===== several files: list, add button ===== */
+  .files{display:grid; gap:8px; margin-top:12px;}
+  .frow{display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:12px; background:var(--panel); padding:8px 10px;}
+  .fico{flex:0 0 34px; height:34px; border-radius:8px; background:var(--panel-2); display:flex; align-items:center; justify-content:center; font-size:17px;}
+  .ftxt{flex:1; min-width:0;}
+  .ftxt b{display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ftxt small{color:var(--text-soft); font-size:12px;}
+  .fbtns{display:flex; gap:4px;}
+  .fbtns button{width:36px; height:36px; border:1.5px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; font-size:14px; padding:0; color:var(--text);}
+  .fbtns button:disabled{opacity:.3; cursor:default;}
+  .fbtns .rm{color:var(--err);}
+  .files-sum{font-size:12.5px; color:var(--text-soft); margin:6px 2px 0;}
+  .files-sum:empty{display:none;}
+  .add-files{display:none; width:100%; margin-top:10px; padding:11px 14px; background:#fff; border:1.5px dashed #B9B6AC; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; color:var(--text); font-family:inherit; min-height:46px;}
+  .add-files:hover{border-color:var(--magenta); color:var(--magenta);}
+
   /* ===== rupee sign: always use the bundled glyph (see @font-face at the top) ===== */
   .price-break, .overlay-price small{font-family:'SX Rupee','IBM Plex Mono',monospace;}
   body[data-lang="gu"] .price-break, body[data-lang="gu"] .overlay-price small{font-family:'SX Rupee','Hind Vadodara','IBM Plex Mono',sans-serif;}
@@ -505,7 +521,7 @@
       <div class="step card">
         <div class="step-label"><span class="n">01</span> <span data-i18n="s1">ફાઇલ અપલોડ કરો</span></div>
         <label class="drop" id="dropZone">
-          <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" multiple>
+          <input type="file" id="fileInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple>
           <div class="icon">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
           </div>
@@ -515,6 +531,11 @@
             <span class="drag-hint" data-i18n="dragHint">અથવા ફાઇલ અહીં ખેંચીને છોડો</span>
           </div>
         </label>
+
+        <div class="files" id="fileList" style="display:none"></div>
+        <p class="files-sum" id="filesSum"></p>
+        <button class="add-files" id="addFilesBtn" type="button" data-i18n="addFiles">+ બીજી ફાઇલ ઉમેરો</button>
+        <input type="file" id="addFilesInput" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple>
 
         <div class="edit-row">
           <button class="edit-photos" id="editPhotosBtn" type="button" style="display:none" data-i18n="editPhotos">✏️</button>
@@ -713,7 +734,7 @@
     <div class="ed-row2">
       <button type="button" class="link-btn" id="edAll" data-i18n="edAll"></button>
       <button type="button" class="link-btn" id="edAdd" data-i18n="edAdd"></button>
-      <input type="file" id="edAddInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+      <input type="file" id="edAddInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple style="display:none">
     </div>
     <p class="ed-err" id="edErr"></p>
     <div class="ed-actions"><button type="button" class="send-btn" id="edDone"></button></div>
@@ -762,12 +783,10 @@
     token:      {en:'Token', gu:'ટોકન'},
     s1:         {en:'Upload your file', gu:'ફાઇલ અપલોડ કરો'},
     tapChoose:  {en:'Tap to choose a PDF or photo', gu:'PDF અથવા ફોટો પસંદ કરવા દબાવો'},
-    fileTypes:  {en:'PDF, JPG or PNG — photos get a print clean-up', gu:'PDF, JPG કે PNG — ફોટાને પ્રિન્ટ માટે સાફ કરી શકાય'},
+    fileTypes:  {en:'PDF, JPG, PNG or iPhone photos — you can choose several', gu:'PDF, JPG, PNG કે iPhone ફોટો — એકથી વધુ ફાઇલ પસંદ કરી શકાય'},
     chooseOther:{en:'Tap to choose a different PDF', gu:'બીજી PDF પસંદ કરવા દબાવો'},
     checking:   {en:'Checking PDF…', gu:'PDF તપાસી રહ્યા છીએ…'},
-    badType:    {en:'Please choose a PDF or JPG/PNG photos', gu:'કૃપા કરીને PDF અથવા JPG/PNG ફોટો પસંદ કરો'},
-    mixedTypes: {en:'Choose either one PDF or photos — not both', gu:'એક PDF અથવા ફોટા પસંદ કરો — બંને નહીં'},
-    onePdf:     {en:'Please choose only one PDF', gu:'કૃપા કરીને ફક્ત એક જ PDF પસંદ કરો'},
+    badType:    {en:'Please choose PDF, JPG, PNG or iPhone (HEIC) files', gu:'કૃપા કરીને PDF, JPG, PNG કે iPhone (HEIC) ફાઇલ પસંદ કરો'},
     tooManyPhotos:{en:'Max {max} photos per order', gu:'એક ઓર્ડરમાં વધુમાં વધુ {max} ફોટા'},
     imgBad:     {en:"Can't open this photo (try JPG or PNG)", gu:'આ ફોટો ખૂલતો નથી (JPG અથવા PNG વાપરો)'},
     imgTooBig:  {en:'Photo too big (max {mb} MB)', gu:'ફોટો બહુ મોટો છે (વધુમાં વધુ {mb} MB)'},
@@ -894,6 +913,18 @@
     recentTitle:{en:'Your recent orders', gu:'તમારા તાજેતરના ઓર્ડર'},
     recentNote: {en:'Show the token number at the shop. This list is saved only on this phone.', gu:'દુકાને ટોકન નંબર બતાવો. આ યાદી ફક્ત આ ફોનમાં સચવાય છે.'},
     recentClear:{en:'Clear list', gu:'યાદી સાફ કરો'},
+    addFiles:   {en:'+ Add more files', gu:'+ બીજી ફાઇલ ઉમેરો'},
+    nFiles:     {en:'{n} files', gu:'{n} ફાઇલ'},
+    combining:  {en:'Combining files…', gu:'ફાઇલ જોડી રહ્યા છીએ…'},
+    converting: {en:'Converting iPhone photo {n} of {total}…', gu:'iPhone ફોટો {n}/{total} બદલી રહ્યા છીએ…'},
+    heicFail:   {en:'Could not open this iPhone photo — please try again', gu:'આ iPhone ફોટો ખૂલતો નથી — ફરી પ્રયત્ન કરો'},
+    heicNet:    {en:'The iPhone photo converter could not load — check your internet and try again', gu:'iPhone ફોટો બદલનાર લોડ ન થયું — ઇન્ટરનેટ તપાસીને ફરી પ્રયત્ન કરો'},
+    tooBigNamed:{en:'"{name}" is too big (max {mb} MB)', gu:'“{name}” બહુ મોટી છે (વધુમાં વધુ {mb} MB)'},
+    cantOpenNamed:{en:'Can\'t open "{name}" (password-protected or damaged)', gu:'“{name}” ખૂલતી નથી (પાસવર્ડવાળી અથવા બગડેલી)'},
+    cantReadNamed:{en:'Could not read "{name}" — try again', gu:'“{name}” વાંચી શકાઈ નહીં — ફરી પ્રયત્ન કરો'},
+    mergedTooBig:{en:'All files together are over {mb} MB — remove a file', gu:'બધી ફાઇલ મળીને {mb} MB થી વધુ છે — એક ફાઇલ કાઢી નાખો'},
+    photosRow:  {en:'Photos ({n})', gu:'ફોટા ({n})'},
+    filesSum:   {en:'{files} files · {pages} · {mb} MB', gu:'{files} ફાઇલ · {pages} · {mb} MB'},
     needFile:   {en:'Choose a file to print first', gu:'પહેલા પ્રિન્ટ માટે ફાઇલ પસંદ કરો'},
     needRange:  {en:'Check the page numbers', gu:'પેજ નંબર તપાસો'},
     needPhone:  {en:'Enter your 10-digit phone number to send', gu:'મોકલવા માટે તમારો 10 અંકનો ફોન નંબર લખો'}
@@ -912,6 +943,7 @@
     return s;
   }
   function pagesText(n){ return n === 1 ? t('nPage1') : t('nPages', {n:n}); }
+  var parts = [], partSeq = 0, merging = false;   // the files of this order, in print order: {id, kind:'pdf'|'photos', name, size, buf, pages, count}
   var fileInfo = null;          // {pages, mb} of the chosen file, shown as "3 pages · 0.42 MB"
   // a message is {key, params} (translated live), {raw} (shown as is) or {fileInfoLive}
   function m(o){
@@ -977,6 +1009,7 @@
     checkReady();
     updatePvLabel();
     if(typeof renderRecent === 'function') renderRecent();
+    if(typeof partsRender === 'function') partsRender();
     if(ed && ed.sess && E.root.classList.contains('show')) edSync();
     if(typeof peRender === 'function' && PE && PE.root.classList.contains('show')) peRender();
     try{ localStorage.setItem(LS_KEY, l); }catch(e){}
@@ -1197,6 +1230,7 @@
      FILE CHOOSING
      ============================================================ */
   function showFileError(key, params){
+    parts = []; partsRender();
     state.file = null; state.origBuf = null; state.fileB64All = null;
     state.totalPages = 0; state.pages = 0; state.rangeOk = false;
     hidePreview();
@@ -1211,9 +1245,11 @@
   }
 
   function isPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); }
-  function isImg(f){ return /^image\/(jpeg|png|webp)$/.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); }
+  function isImg(f){ return /^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name); }
+  function isHeic(f){ return /^image\/hei[cf]$/.test(f.type) || /\.(heic|heif)$/i.test(f.name); }
 
-  // a finished PDF (chosen directly, or built from photos) becomes the order's file
+  function fileMain(f){ return f && f.merged ? { key:'nFiles', params:{ n:f.files } } : { raw:f.name }; }
+  // a finished PDF (chosen directly, built from photos, or several files joined) becomes the order's file
   function acceptPdf(fileLike, buf, photoCount){
     return PDFLib.PDFDocument.load(buf).then(function(doc){
       var pages = doc.getPageCount();
@@ -1224,7 +1260,7 @@
       state.fileB64All = btoa(bin);
 
       fileInfo = { pages:pages, mb:(fileLike.size/1024/1024).toFixed(2), photos:photoCount || 0 };
-      view.drop = { main:{raw:fileLike.name}, sub:{fileInfoLive:true}, cls:'file-name' };
+      view.drop = { main:fileMain(fileLike), sub:{fileInfoLive:true}, cls:'file-name' };
       renderDrop();
       dropZone.classList.remove('bad-file'); dropZone.classList.add('has-file');
 
@@ -1236,33 +1272,139 @@
     });
   }
 
-  function handlePdf(f){
-    if(f.size > MAX_MB * 1024 * 1024){ showFileError('tooBig', {mb:MAX_MB}); return; }
-    view.drop.main = {key:'checking'}; view.drop.cls = '';
-    renderDrop();
-    dropZone.classList.remove('bad-file','has-file');
-    var reader = new FileReader();
-    reader.onload = function(){ acceptPdf(f, reader.result, 0).catch(function(){ showFileError('cantOpen'); }); };
-    reader.onerror = function(){ showFileError('cantRead'); };
-    reader.readAsArrayBuffer(f);
+  /* ---- several files: PDFs and photos are kept as "parts" (in print order) and joined into one PDF ---- */
+  function hasPhotosPart(){ return parts.some(function(p){ return p.kind === 'photos'; }); }
+  function problem(err, add){
+    var key = (err && err.key) || 'cantRead', params = (err && err.params) || {};
+    if(add && parts.length){ showError({ key:key, params:params }); restoreDrop(); } else showFileError(key, params);
+  }
+  function readOnePdf(f, multi){
+    return new Promise(function(res, rej){
+      if(f.size > MAX_MB * 1024 * 1024){ rej({ key: multi ? 'tooBigNamed' : 'tooBig', params:{ name:f.name, mb:MAX_MB } }); return; }
+      var r = new FileReader();
+      r.onload = function(){
+        PDFLib.PDFDocument.load(r.result).then(function(doc){
+          res({ id:++partSeq, kind:'pdf', name:f.name, size:f.size, buf:r.result, pages:doc.getPageCount(), file:f });
+        }, function(){ rej({ key: multi ? 'cantOpenNamed' : 'cantOpen', params:{ name:f.name } }); });
+      };
+      r.onerror = function(){ rej({ key: multi ? 'cantReadNamed' : 'cantRead', params:{ name:f.name } }); };
+      r.readAsArrayBuffer(f);
+    });
+  }
+  function readPdfParts(files, multi){
+    var out = [], i = 0;
+    function next(){
+      if(i >= files.length) return Promise.resolve(out);
+      return readOnePdf(files[i++], multi).then(function(p){ out.push(p); return next(); });
+    }
+    return next();
+  }
+  function resetOrderFile(){
+    state.file = null; state.origBuf = null; state.fileB64All = null; state.totalPages = 0; state.pages = 0; state.rangeOk = false;
+    hidePreview(); rangeInput.value = ''; setHint({key:'uploadFirst'}, false);
+    dropZone.classList.remove('has-file', 'bad-file'); fileInfo = null; ed.committed = null; ed.sess = null;
+    view.drop = { main:{key:'tapChoose'}, sub:{key:'fileTypes'}, cls:'' }; renderDrop();
+    updateEditBtn(); checkReady(); partsRender();
+  }
+  // joins the parts (in list order) into the order's single PDF; one part is used as it is
+  function commitParts(){
+    if(!parts.length){ resetOrderFile(); return Promise.resolve(); }
+    if(parts.length === 1){
+      var p = parts[0];
+      return acceptPdf(p.kind === 'photos' ? { name:p.name, size:p.size, fromPhotos:true } : p.file, p.buf, p.kind === 'photos' ? p.count : 0).then(partsRender);
+    }
+    merging = true; view.drop.main = { key:'combining' }; view.drop.cls = ''; renderDrop();
+    var list = parts.slice();
+    return PDFLib.PDFDocument.create().then(function(out){
+      var i = 0;
+      function next(){
+        if(i >= list.length) return out.save();
+        var part = list[i++];
+        return PDFLib.PDFDocument.load(part.buf).then(function(src){ return out.copyPages(src, src.getPageIndices()); })
+          .then(function(pgs){ pgs.forEach(function(pg){ out.addPage(pg); }); return next(); });
+      }
+      return next();
+    }).then(function(bytes){
+      if(bytes.length > MAX_MB * 1024 * 1024) throw { key:'mergedTooBig', params:{ mb:MAX_MB } };
+      var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      var base = list[0].name.replace(/\.[^.]+$/, ''), name = base + ' +' + (list.length - 1) + ' more.pdf';
+      return acceptPdf({ name:name, size:bytes.length, merged:true, files:list.length }, buf, 0);
+    }).then(function(){ merging = false; partsRender(); }, function(e){ merging = false; throw e; });
+  }
+  // after a failed join: put the earlier list back and say why
+  function undoParts(prev, err, add){
+    parts = prev; partsRender();
+    if(parts.length){ restoreDrop(); showError({ key:(err && err.key) || 'cantRead', params:(err && err.params) || {} }); }
+    else problem(err, add);
   }
 
-  function handleFiles(files){
-    if(!files.length) return;
-    var pdfs = files.filter(isPdf), imgs = files.filter(isImg);
-    if(pdfs.length + imgs.length !== files.length){ showFileError('badType'); return; }
-    if(pdfs.length && imgs.length){ showFileError('mixedTypes'); return; }
-    if(pdfs.length > 1){ showFileError('onePdf'); return; }
-    if(pdfs.length === 1){ ed.committed = null; ed.sess = null; handlePdf(pdfs[0]); return; }
-    startPhotos(imgs);
+  function partsRender(){
+    var list = $('fileList'), sum = $('filesSum'), multi = parts.length >= 2;
+    list.style.display = multi ? '' : 'none'; list.innerHTML = '';
+    $('addFilesBtn').style.display = parts.length ? 'block' : 'none';
+    if(!multi){ sum.textContent = ''; return; }
+    var pages = 0, bytes = 0;
+    parts.forEach(function(p, idx){
+      pages += p.pages; bytes += p.size;
+      var row = document.createElement('div'); row.className = 'frow';
+      var ico = document.createElement('span'); ico.className = 'fico'; ico.textContent = p.kind === 'photos' ? '🖼️' : '📄';
+      var tx = document.createElement('span'); tx.className = 'ftxt';
+      var nm = document.createElement('b'); nm.textContent = p.kind === 'photos' ? t('photosRow', { n:p.count }) : p.name;
+      var meta = document.createElement('small'); meta.textContent = pagesText(p.pages) + ' · ' + (p.size/1024/1024).toFixed(2) + ' MB';
+      tx.appendChild(nm); tx.appendChild(meta);
+      var bt = document.createElement('span'); bt.className = 'fbtns';
+      function mk(txt, label, cls, fn, off){
+        var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.disabled = !!off || merging;
+        b.setAttribute('aria-label', label + ' ' + (idx + 1)); b.addEventListener('click', function(){ if(!merging) fn(); }); bt.appendChild(b);
+      }
+      mk('↑', 'Move up, file', 'up', function(){ moveFile(idx, -1); }, idx === 0);
+      mk('↓', 'Move down, file', 'down', function(){ moveFile(idx, 1); }, idx === parts.length - 1);
+      mk('✕', 'Remove file', 'rm', function(){ removeFile(idx); });
+      row.appendChild(ico); row.appendChild(tx); row.appendChild(bt); list.appendChild(row);
+    });
+    sum.textContent = t('filesSum', { files:parts.length, pages:pagesText(pages), mb:(bytes/1024/1024).toFixed(2) });
   }
-  fileInput.addEventListener('change', function(){ handleFiles(Array.prototype.slice.call(fileInput.files || [])); });
+  function moveFile(idx, d){
+    var prev = parts.slice(), x = parts[idx]; parts[idx] = parts[idx + d]; parts[idx + d] = x;
+    clearError(); commitParts().catch(function(e){ undoParts(prev, e, true); });
+  }
+  function removeFile(idx){
+    var prev = parts.slice(), gone = parts.splice(idx, 1)[0];
+    if(gone && gone.kind === 'photos'){ ed.committed = null; ed.sess = null; }
+    clearError(); commitParts().catch(function(e){ undoParts(prev, e, true); });
+  }
+
+  // files chosen: add === false starts the order over, true adds to it
+  function handleFiles(files, add){
+    if(!files.length) return;
+    clearError();
+    var pdfs = files.filter(isPdf), imgs = files.filter(isImg);
+    if(pdfs.length + imgs.length !== files.length){ problem({ key:'badType' }, add); return; }
+    var prev = parts.slice(), base = add ? parts.slice() : [], multi = files.length > 1 || (add && parts.length > 0);
+    var photoFirst = imgs.length && pdfs.length && files.indexOf(imgs[0]) < files.indexOf(pdfs[0]);
+    if(!add && pdfs.length){ view.drop.main = { key:'checking' }; view.drop.cls = ''; renderDrop(); dropZone.classList.remove('bad-file', 'has-file'); }
+    readPdfParts(pdfs, multi).then(function(newParts){
+      var withPdfs = base.concat(newParts);
+      if(!imgs.length){
+        parts = withPdfs; if(!add) ed.committed = null;
+        return commitParts().catch(function(e){ undoParts(prev, e, add); });
+      }
+      if(newParts.length){
+        parts = withPdfs; if(!add) ed.committed = null;
+        return commitParts().then(function(){ return startPhotos(imgs, add, photoFirst, base.length, withPdfs); }, function(e){ undoParts(prev, e, add); });
+      }
+      return startPhotos(imgs, add, photoFirst, base.length, withPdfs);
+    }, function(e){ problem(e, add); });
+  }
+  fileInput.addEventListener('change', function(){ handleFiles(Array.prototype.slice.call(fileInput.files || []), false); });
+  $('addFilesBtn').addEventListener('click', function(){ if(!merging) $('addFilesInput').click(); });
+  $('addFilesInput').addEventListener('change', function(){ var f = Array.prototype.slice.call($('addFilesInput').files || []); $('addFilesInput').value = ''; handleFiles(f, true); });
   // drag & drop a file onto the upload box (computers); a file dropped elsewhere must not leave the page
   ['dragenter', 'dragover'].forEach(function(n){ dropZone.addEventListener(n, function(e){ e.preventDefault(); dropZone.classList.add('over'); }); });
   ['dragleave', 'drop'].forEach(function(n){ dropZone.addEventListener(n, function(){ dropZone.classList.remove('over'); }); });
   dropZone.addEventListener('drop', function(e){
     e.preventDefault();
-    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) handleFiles(Array.prototype.slice.call(e.dataTransfer.files));
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) handleFiles(Array.prototype.slice.call(e.dataTransfer.files), parts.length > 0);
   });
   window.addEventListener('dragover', function(e){ e.preventDefault(); });
   window.addEventListener('drop', function(e){ e.preventDefault(); });
@@ -1495,36 +1637,77 @@
   function cloneSettings(s){ return { mode:s.mode, bri:s.bri, con:s.con, sharp:s.sharp, rot:s.rot, fit:s.fit }; }
   function cloneItem(it){ return { file:it.file, name:it.name, work:it.work, doc:it.doc, auto:false, settings:cloneSettings(it.settings), cache:null, cacheKey:'' }; }
   function updateEditBtn(){
-    editBtn.style.display = (ed.committed && state.file && state.file.fromPhotos) ? 'block' : 'none';
+    editBtn.style.display = (ed.committed && state.file && hasPhotosPart()) ? 'block' : 'none';
     editPagesBtn.style.display = (state.file && state.origBuf && !state.file.fromPhotos) ? 'block' : 'none';
   }
   function restoreDrop(){
-    if(state.file){ view.drop = { main:{raw:state.file.name}, sub:{fileInfoLive:true}, cls:'file-name' }; }
+    if(state.file){ view.drop = { main:fileMain(state.file), sub:{fileInfoLive:true}, cls:'file-name' }; }
     else { view.drop = { main:{key:'tapChoose'}, sub:{key:'fileTypes'}, cls:'' }; }
     renderDrop();
   }
 
+  /* ---- iPhone HEIC/HEIF photos: Safari opens them itself; everywhere else they are converted to JPEG in the browser ---- */
+  var HEIC_URL = 'https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js', heicLoading = null;
+  function loadHeicLib(){
+    if(window.heic2any) return Promise.resolve();
+    if(!heicLoading){
+      heicLoading = new Promise(function(res, rej){
+        var sc = document.createElement('script'); sc.src = HEIC_URL;
+        sc.onload = res; sc.onerror = function(){ heicLoading = null; rej(new Error('lib')); };
+        document.head.appendChild(sc);
+      });
+    }
+    return heicLoading;
+  }
+  function heicToJpegFile(file){
+    return loadHeicLib().then(function(){
+      return window.heic2any({ blob:file, toType:'image/jpeg', quality:0.92 }).catch(function(){ throw { key:'heicFail' }; });
+    }, function(){ throw { key:'heicNet' }; }).then(function(out){
+      var blob = Array.isArray(out) ? out[0] : out;
+      return new File([blob], (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', { type:'image/jpeg' });
+    });
+  }
+
   // decode the chosen photos (rotation from the phone's EXIF is honoured) into small working copies
   function loadPhotos(files){
-    var items = [], i = 0;
+    var items = [], i = 0, heicTotal = files.filter(isHeic).length, heicDone = 0;
+    function prepare(f){
+      if(!isHeic(f)) return Promise.resolve(f);
+      return decodeFile(f).then(function(src){ if(src && src.close){ try{ src.close(); }catch(e){} } return f; }, function(){      // Safari: opens it by itself
+        view.drop.main = { key:'converting', params:{ n:++heicDone, total:heicTotal } }; view.drop.cls = ''; renderDrop();
+        return heicToJpegFile(f);
+      });
+    }
     function next(){
       if(i >= files.length) return Promise.resolve(items);
       var f = files[i++];
       if(f.size > IMG_MAX_MB*1024*1024) return Promise.reject({ key:'imgTooBig', params:{mb:IMG_MAX_MB} });
-      return decodeFile(f).then(function(src){
-        var work = toCanvas(src, IMG_WORK), doc = looksLikeDoc(work);
-        items.push({ file:f, name:f.name, work:work, doc:doc, auto:true, settings:defaults(doc), cache:null, cacheKey:'' });
-        return next();
-      }, function(){ return Promise.reject({ key:'imgBad' }); });
+      return prepare(f).then(function(use){
+        return decodeFile(use).then(function(src){
+          var work = toCanvas(src, IMG_WORK), doc = looksLikeDoc(work);
+          items.push({ file:use, name:f.name, work:work, doc:doc, auto:true, settings:defaults(doc), cache:null, cacheKey:'' });
+          return next();
+        }, function(){ return Promise.reject({ key: isHeic(f) ? 'heicFail' : 'imgBad' }); });
+      });
     }
     return next();
   }
-  function startPhotos(files){
-    if(files.length > MAX_PAGES){ showFileError('tooManyPhotos', {max:MAX_PAGES}); return; }
-    view.drop.main = {key:'checking'}; view.drop.cls = ''; renderDrop();
-    loadPhotos(files).then(function(items){
-      ed.sess = { items:items }; ed.cur = 0; openEditor(true);
-    }).catch(function(e){ showFileError(e && e.key ? e.key : 'imgBad', e && e.params); });
+  // photos chosen: they all go into ONE editor session (one "photos" part in the list)
+  function startPhotos(files, add, photoFirst, baseLen, withPdfs){
+    var existing = null;
+    parts.forEach(function(p){ if(p.kind === 'photos') existing = p; });
+    var already = (add && existing && ed.committed) ? ed.committed.items.length : 0;
+    if(files.length + already > MAX_PAGES){ problem({ key:'tooManyPhotos', params:{max:MAX_PAGES} }, add); return Promise.resolve(); }
+    if(!add || !parts.length){ view.drop.main = {key:'checking'}; view.drop.cls = ''; renderDrop(); }
+    return loadPhotos(files).then(function(items){
+      if(add && parts.length) restoreDrop();
+      if(already){
+        ed.sess = { items:ed.committed.items.map(cloneItem).concat(items) }; ed.cur = already; ed.plan = { replaceId:existing.id }; openEditor(false);
+      } else {
+        ed.sess = { items:items }; ed.cur = 0;
+        ed.plan = { base:withPdfs.slice(), insertAt: photoFirst ? baseLen : withPdfs.length }; openEditor(true);
+      }
+    }).catch(function(e){ if(add && parts.length) restoreDrop(); problem(e && e.key ? e : { key:'imgBad' }, add); });
   }
 
   function openEditor(fresh){
@@ -1632,7 +1815,8 @@
   window.addEventListener('keydown', function(e){ if(e.key === 'Escape' && E.root.classList.contains('show') && !ed.building) closeEditor(false); });
   editBtn.addEventListener('click', function(){
     if(!ed.committed) return;
-    ed.sess = { items:ed.committed.items.map(cloneItem) }; ed.cur = 0; openEditor(false);
+    var ph = null; parts.forEach(function(p){ if(p.kind === 'photos') ph = p; });
+    ed.sess = { items:ed.committed.items.map(cloneItem) }; ed.cur = 0; ed.plan = ph ? { replaceId:ph.id } : null; openEditor(false);
   });
   window.addEventListener('resize', function(){ if(E.root.classList.contains('show')) edQueue(); });
 
@@ -1690,12 +1874,18 @@
     .then(function(bytes){
       var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
       var name = items.length === 1 ? items[0].name.replace(/\.[^.]+$/, '') + '.pdf' : 'photos.pdf';
-      return acceptPdf({ name:name, size:bytes.length, fromPhotos:true }, buf, items.length);
+      var part = { id:++partSeq, kind:'photos', name:name, size:bytes.length, buf:buf, pages:items.length, count:items.length };
+      var prev = parts.slice(), plan = ed.plan || {}, at = -1;
+      parts.forEach(function(p, k){ if(p.kind === 'photos') at = k; });
+      if(plan.replaceId){ parts.forEach(function(p, k){ if(p.id === plan.replaceId) parts[k] = part; }); }
+      else if(plan.base){ parts = plan.base.slice(); parts.splice(Math.min(plan.insertAt, parts.length), 0, part); }
+      else if(at >= 0){ parts[at] = part; } else { parts = [part]; }
+      return commitParts().catch(function(e){ parts = prev; partsRender(); throw e; });
     })
-    .then(function(){ ed.committed = ed.sess; setBusy(false); closeEditor(true); })
+    .then(function(){ ed.committed = ed.sess; ed.plan = null; setBusy(false); closeEditor(true); })
     .catch(function(err){
       setBusy(false);
-      E.err.textContent = (err && err.message === 'tooBigOut') ? t('tooBigOut') : t('buildFail');
+      E.err.textContent = (err && err.message === 'tooBigOut') ? t('tooBigOut') : (err && err.key === 'mergedTooBig') ? t('mergedTooBig', err.params) : t('buildFail');
       edSync();
     });
   });
@@ -1803,7 +1993,8 @@
       });
     }).then(function(bytes){
       var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      return acceptPdf({ name:state.file.name, size:bytes.length }, buf, 0);
+      var nf = { name:state.file.name, size:bytes.length };
+      return acceptPdf(nf, buf, 0).then(function(){ parts = [{ id:++partSeq, kind:'pdf', name:nf.name, size:nf.size, buf:buf, pages:state.totalPages, file:nf }]; ed.committed = null; partsRender(); updateEditBtn(); });
     }).then(function(){ peBusy(false); peClose(); })
     .catch(function(){ peBusy(false); PE.err.textContent = t('peFail'); });
   });
@@ -2044,7 +2235,7 @@
     fileInput.value = '';
     hidePreview();
     rangeInput.value = ''; rangeBox.style.display = 'none';
-    fileInfo = null; ed.committed = null; ed.sess = null; updateEditBtn();
+    fileInfo = null; ed.committed = null; ed.sess = null; parts = []; partsRender(); updateEditBtn();
     view.drop = { main:{key:'tapChoose'}, sub:{key:'fileTypes'}, cls:'' }; renderDrop();
     setHint({key:'uploadFirst'}, false);
     dropZone.classList.remove('has-file','bad-file');

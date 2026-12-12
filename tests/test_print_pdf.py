@@ -37,7 +37,7 @@ with browser() as b:
               and p.get_attribute("#phoneInput", "placeholder") == "10 અંકનો મોબાઇલ નંબર")
     p.click("#langBtn")
     rep.check("English: all the main texts", raw(p, "#sendBtn") == "Send to shop printer" and txt(p, "#dropText") == "Tap to choose a PDF or photo"
-              and txt(p, "#dropSub") == "PDF, JPG or PNG — photos get a print clean-up" and txt(p, "#priceBreak") == "B&W ₹2/page · Colour ₹10/page · pay at pickup"
+              and txt(p, "#dropSub") == "PDF, JPG, PNG or iPhone photos — you can choose several" and txt(p, "#priceBreak") == "B&W ₹2/page · Colour ₹10/page · pay at pickup"
               and txt(p, "#rangeHint") == "Upload a PDF first" and p.get_attribute("html", "lang") == "en")
     p.reload()
     rep.check("the language choice is remembered after a reload", raw(p, "#sendBtn") == "Send to shop printer")
