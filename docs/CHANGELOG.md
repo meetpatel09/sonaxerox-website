@@ -2,6 +2,11 @@
 
 Newest first. Dates come from git where the file is in the repository, otherwise from when the work was done.
 
+## 2026-12-12 — new staff tool `/ayushman-card/`
+* Upload the Ayushman (PM-JAY) card PDF → **front** and **back** as two separate PNGs, exactly PVC size (1011×638 px = CR80 at 300 DPI), same editor as `/voter-card/` (sharpen, brightness/contrast, saturation, photo enhance, undo; **Both** downloads the two files). Runs in the browser, nothing uploaded.
+* The card in the PDF is ~2:1, wider than PVC (1.59:1): it is **stretched** to fill the PVC card (owner's choice).
+* Private (`noindex`), button on `/our-tools/`, new suite `test_ayushman` (synthetic PDF — never commit a real card).
+
 ## 2026-12-12 — `/print/`: crop & straighten photos (like `/scan/`)
 * New **✂ Crop & straighten** button in the photo editor: four dots on the page's corners, **Turn** ⟲ ⟳, **Straighten** (±45°) and **Vertical** (±30°) sliders — the same method as `/scan/` (the engine is copied from it, functions `cr…`). The page is cut out and flattened; thumbnails, the live A4 preview and the final PDF (cut out again at full resolution) all use it. Per photo, with **Reset corners** and **Remove crop**; a ✂ badge marks cropped photos; the crop is kept when you edit the photos again.
 * **Fixed (found while building it):** none on the live site. New safety test: a page whose `<style>` has an unclosed `/*` comment fails the tests (it silently swallows every rule after it).
