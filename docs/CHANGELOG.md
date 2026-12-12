@@ -2,6 +2,10 @@
 
 Newest first. Dates come from git where the file is in the repository, otherwise from when the work was done.
 
+## 2026-12-12 — `/print/`: crop & straighten photos (like `/scan/`)
+* New **✂ Crop & straighten** button in the photo editor: four dots on the page's corners, **Turn** ⟲ ⟳, **Straighten** (±45°) and **Vertical** (±30°) sliders — the same method as `/scan/` (the engine is copied from it, functions `cr…`). The page is cut out and flattened; thumbnails, the live A4 preview and the final PDF (cut out again at full resolution) all use it. Per photo, with **Reset corners** and **Remove crop**; a ✂ badge marks cropped photos; the crop is kept when you edit the photos again.
+* **Fixed (found while building it):** none on the live site. New safety test: a page whose `<style>` has an unclosed `/*` comment fails the tests (it silently swallows every rule after it).
+
 ## 2026-12-12 — `/print/`: several files + iPhone photos
 * **Several files in one order:** choose or add several PDFs and photos together; they are joined into one PDF in the order of the **files list** (↑ ↓ ✕ per file; the photos you add form one *ફોટા (n)* row that opens in the photo editor). Everything after that works as before (page selection, *Edit pages*, price, copies limit). Limits unchanged: 30 pages, 15 MB in total. The order's file name becomes `first +N more.pdf`.
 * **iPhone HEIC/HEIF photos** open everywhere: Safari opens them itself, other browsers convert them in the browser (heic2any 0.0.4, same as `/scan/`), with a progress message and clear errors.

@@ -32,6 +32,7 @@ Linux/CI also needs `fonts-liberation` for the ₹ test (it skips itself politel
 | `test_print_photos` | /print/ | photo editor: EXIF rotation, styles, A4 PDF, multi-photo, edit-again, cancel, errors, phone |
 | `test_home_print_button` | / (main page) | the four 'Print online' entry points (header button, hero button, feature band, phone bottom bar): links, Gujarati/English, phone fit, breakpoint |
 | `test_print_files` | /print/ | several files in one order (PDFs + photos together): files list, add / reorder / remove, joined PDF, limits, broken files, **iPhone HEIC photos**, phone fit |
+| `test_print_crop` | /print/ | crop & straighten: dots dragged onto a tilted paper give an upright 4:5 page with the right corner colours; turn / straighten / vertical / reset / remove; badge; two photos; English; phone touch |
 | `test_print_token` | /print/ | after ordering: Gujarati WhatsApp message with the token, token picture (download / share sheet), recent-orders list on the phone |
 | `test_print_pageedit` | /print/ | PDF page editor (rotate / remove / reorder, only the result is sent), drag & drop upload, progress steps, wide-screen two-column layout, **copies limit (pages × copies ≤ 30)** |
 | `test_print_layout` | /print/ | order-received screen on tiny phones, footer never covering Send, **₹ glyph on a PC with no ₹ in its fonts** |
