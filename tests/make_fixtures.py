@@ -48,6 +48,17 @@ def pdfs():
         pg.insert_text((x0 + 50, top + 135), "1234 5678 9012", fontsize=16, color=(0.15, 0.15, 0.15))
         pg.insert_text((x0 + 8, top + 152), label, fontsize=7, color=(0.5, 0.5, 0.5))
     d.save(FIX / "card.pdf")
+    # a synthetic Ayushman page (850x300): coloured front on the left, white bordered back on the right, a date line above
+    d = pymupdf.open(); pg = d.new_page(width=850, height=300)
+    pg.insert_text((545, 70), "Card Generated on : Fri Dec 29 2023", fontsize=11)
+    pg.draw_rect(pymupdf.Rect(105, 95, 411, 249), color=None, fill=(1, 1, 1))
+    pg.draw_rect(pymupdf.Rect(105, 95, 411, 125), color=None, fill=(0.93, 0.42, 0.13))
+    pg.draw_rect(pymupdf.Rect(105, 220, 411, 249), color=None, fill=(0.13, 0.43, 0.27))
+    pg.draw_rect(pymupdf.Rect(113, 140, 163, 195), color=None, fill=(0.55, 0.45, 0.4))
+    pg.insert_text((175, 160), "TEST PERSON NAME", fontsize=10)
+    pg.draw_rect(pymupdf.Rect(445, 95, 751, 249), color=(0, 0, 0), width=1, fill=(1, 1, 1))
+    pg.insert_text((520, 125), "BACK SIDE TEXT", fontsize=13)
+    d.save(FIX / "ayushman.pdf")
     d.save(FIX / "card_locked.pdf", encryption=pymupdf.PDF_ENCRYPT_AES_256, user_pw="TESTPASS1", owner_pw="owner")
 
 
