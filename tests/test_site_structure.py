@@ -55,6 +55,11 @@ for rel in ["index.html"] + [f"{d}/index.html" for d in SITE_DIRS]:
     s = text(rel)
     ok = bool(re.search(r'<meta\s+charset="utf-8"', s, re.I)) and all(x in s for x in ('name="viewport"', "<title>", 'rel="icon"'))
     r.check(f"{rel}: charset, viewport, title and favicon present", ok)
+def style_of(rel):
+    m = re.search(r"<style[^>]*>(.*?)</style>", text(rel), re.S)
+    return m.group(1) if m else ""
+open_comments = [rel for rel in ["index.html"] + [f"{d}/index.html" for d in SITE_DIRS] if style_of(rel).count("/*") != style_of(rel).count("*/")]
+r.check("no page has an unclosed CSS comment (an open /* silently swallows every rule after it)", not open_comments, open_comments)
 priced = [rel for rel in ["index.html"] + [f"{d}/index.html" for d in SITE_DIRS] if "₹" in text(rel)]
 r.check("any page that shows ₹ bundles the rupee glyph (old PCs draw an empty box otherwise)", all("SX Rupee" in text(p) for p in priced), priced)
 

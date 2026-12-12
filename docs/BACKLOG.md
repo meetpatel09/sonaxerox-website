@@ -17,7 +17,7 @@ Ordered by how much it matters. Tick items off in the pull request that does the
 - [ ] More services on the main site: Template design, Online application, Social-media post.
 - [ ] **Photo / signature resizer** for online forms; **passport-photo maker**.
 - [ ] `/scan/`: a **Horizontal** tilt line (left/right squeeze) to go with Vertical.
-- [ ] `/print/`: **crop and straighten** in the photo editor (reuse the scan page's corner engine).
+- [x] `/print/`: **crop and straighten** in the photo editor (reuse the scan page's corner engine). — done 2026-12-12 (engine copied from `/scan/`; if you change the scan geometry, mirror it in `/print/`).
 
 ## Housekeeping
 - [ ] Main site SEO: `LocalBusiness` structured data (JSON-LD), Open Graph tags, canonical link.
