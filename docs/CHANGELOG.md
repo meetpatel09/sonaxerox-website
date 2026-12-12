@@ -2,6 +2,11 @@
 
 Newest first. Dates come from git where the file is in the repository, otherwise from when the work was done.
 
+## 2026-12-12 — `/print/`: several files + iPhone photos
+* **Several files in one order:** choose or add several PDFs and photos together; they are joined into one PDF in the order of the **files list** (↑ ↓ ✕ per file; the photos you add form one *ફોટા (n)* row that opens in the photo editor). Everything after that works as before (page selection, *Edit pages*, price, copies limit). Limits unchanged: 30 pages, 15 MB in total. The order's file name becomes `first +N more.pdf`.
+* **iPhone HEIC/HEIF photos** open everywhere: Safari opens them itself, other browsers convert them in the browser (heic2any 0.0.4, same as `/scan/`), with a progress message and clear errors.
+* **Errors name the file** ("“x.pdf” ખૂલતી નથી") and never wipe the files already added. New suite `test_print_files`; the tests use the installed Google Chrome when Playwright's own browser is missing. Old rule "one PDF or photos, not both" is gone.
+
 ## 2026-11-29 — Main page: "Print online" entry points
 * The main page now links to `/print/`: a pink **ઓનલાઇન પ્રિન્ટ** button in the header, **ઓનલાઇન પ્રિન્ટ ઓર્ડર કરો** as the hero's first button (with three short promises), a **feature band** ("no need to stand in line", 3 steps, phone picture) between the hero and *Our services*, and on phones a **bottom bar** (print online + WhatsApp) that replaces the floating WhatsApp bubble. Gujarati and English. New suite `test_home_print_button`.
 

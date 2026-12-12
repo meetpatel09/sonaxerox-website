@@ -104,7 +104,12 @@ def browser(old_pc_fonts=False):
             '<alias binding="same"><family>monospace</family><prefer><family>Liberation Mono</family></prefer></alias></fontconfig>')
         env["FONTCONFIG_FILE"] = str(Path(tmp, "fonts.conf"))
     with sync_playwright() as p:
-        b = p.chromium.launch(env=env)
+        try:
+            b = p.chromium.launch(env=env)
+        except Exception as ex:                 # Playwright's own browser is missing (cache cleaned): use the installed Google Chrome
+            if "Executable doesn't exist" not in str(ex):
+                raise
+            b = p.chromium.launch(channel="chrome", env=env)
         try:
             yield b
         finally:
