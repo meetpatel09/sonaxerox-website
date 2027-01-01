@@ -705,7 +705,7 @@
       </div>
       <p class="next-title" data-i18n="nextTitle">હવે શું કરવું</p>
       <ol class="next-steps">
-        <li data-i18n="next1">તમારો ઓર્ડર કાઉન્ટર પર મોકલાઈ ગયો છે — સામાન્ય રીતે એક મિનિટમાં પ્રિન્ટ થઈ જાય છે.</li>
+        <li id="next1" data-i18n="next1">તમારો ઓર્ડર કાઉન્ટર પર મોકલાઈ ગયો છે — સામાન્ય રીતે એક મિનિટમાં પ્રિન્ટ થઈ જાય છે.</li>
         <li data-i18n="next2">દુકાને આવો અને તમારો ટોકન નંબર બતાવો.</li>
         <li data-i18n="next3">રોકડ ચૂકવો અને પ્રિન્ટ લઈ જાઓ.</li>
       </ol>
@@ -952,6 +952,10 @@
     peFail:     {en:'Could not update the PDF — please try again', gu:'PDF સુધારી શકાઈ નહીં — ફરી પ્રયત્ન કરો'},
     nextTitle:  {en:'What to do next', gu:'હવે શું કરવું'},
     next1:      {en:'Your order is at our counter — it usually prints within a minute.', gu:'તમારો ઓર્ડર કાઉન્ટર પર પહોંચી ગયો છે — સામાન્ય રીતે એક મિનિટમાં પ્રિન્ટ થઈ જાય છે.'},
+    next1held:  {en:'Your order has reached the shop. Staff will look at it first and then print it.', gu:'તમારો ઓર્ડર દુકાને પહોંચી ગયો છે. દુકાનવાળા પહેલા જોશે, પછી પ્રિન્ટ કરશે.'},
+    e_many:     {en:'This number has sent many orders today. Please WhatsApp or call the shop.', gu:'આ નંબરથી આજે ઘણા ઓર્ડર આવ્યા છે. દુકાને WhatsApp અથવા ફોન કરો.'},
+    e_busy:     {en:'Many orders are coming in. Please press Send again.', gu:'અત્યારે ઘણા ઓર્ડર આવે છે. ફરી “મોકલો” દબાવો.'},
+    e_big:      {en:'The file is too big. Max 15 MB.', gu:'ફાઇલ મોટી છે. વધુમાં વધુ 15 MB.'},
     next2:      {en:'Come to the shop and show your token number.', gu:'દુકાને આવો અને તમારો ટોકન નંબર બતાવો.'},
     next3:      {en:'Pay in cash and collect your prints.', gu:'રોકડ ચૂકવો અને પ્રિન્ટ લઈ જાઓ.'},
     shopAddr:   {en:'Valod, Gujarat 394640', gu:'વાલોડ, ગુજરાત ૩૯૪૬૪૦'},
@@ -994,7 +998,10 @@
   var SERVER_ERR = {
     'No file received':'e_nofile',
     'Invalid phone number':'e_phone',
-    'Max 30 pages per order':'e_max'
+    'Max 30 pages per order':'e_max',
+    'Too many orders':'e_many',
+    'Server busy':'e_busy',
+    'File too big':'e_big'
   };
   var lang = 'gu';
 
@@ -2574,6 +2581,8 @@
         view.token = out.token;
         view.order = sentPrice;
         renderOverlayPrice();
+        // some orders wait until staff press Print (big, colour, shop closed ...): say so instead of "ready in a minute"
+        $('next1').setAttribute('data-i18n', out.held ? 'next1held' : 'next1'); $('next1').textContent = t($('next1').getAttribute('data-i18n'));
         $('tokenNo').textContent = '#' + out.token;
         $('ticketNo').classList.add('has-token');
         $('overlayToken').textContent = t('tokenWord') + ' #' + out.token;
