@@ -3,15 +3,17 @@
 Ordered by how much it matters. Tick items off in the pull request that does them.
 
 ## Should do soon
-- [ ] **Abuse protection for `/print/`** — anyone can POST an order and it prints automatically. Options: hold new orders until staff tap *Approve* on a staff page; rate-limit per phone number in the Apps Script; or require payment first (below).
+- [x] **Abuse protection for `/print/`** — waiting rules + staff approval (`/orders/`, backend v3, Dec 2026).
+- [ ] **Real page count:** the backend trusts the number of pages the page sends. A hand-made request could say 1 page and send 200. Fix with the next `listener.py`: print only pages `1-N` (SumatraPDF page range).
 - [ ] **Confirm the live Apps Script `SECRET` is not the template** `CHANGE-ME-sona-valod-2026` (it is public in this repository).
 - [ ] **Re-submit `sitemap.xml`** in Google Search Console (the earlier submission pointed to a file that did not exist).
 - [ ] **HEIC on `/print/`** — the scan page converts iPhone HEIC photos; the print page does not yet (it shows "can't open this photo").
 - [ ] **Payment** — decision pending (see `docs/DECISIONS.md` D5). If Cashfree: do KYC before the 0%-fee offer ends on **31 Mar 2027**; needs Terms / Privacy / Refund / Contact pages and a small confirmation endpoint; unpaid orders must not print.
 
 ## Features asked for
-- [ ] Staff "**Today's orders**" page with a *Ready* button (needs Google sign-in, not just a PIN).
-- [ ] **Printer status** indicator (listener writes a heartbeat row; the staff page shows "online / last seen").
+- [x] Staff "**Today's orders**" page with Google sign-in → `/orders/`. Stage 2: view the PDF, print a finished order again, search, sound for a new order.
+- [x] **Shop PC status** on `/orders/` (on / off since). It does not know about paper or toner.
+- [ ] **Official WhatsApp ordering** (stage 3): Meta Cloud API, a new number, a small relay that checks Meta's signature, link that opens `/print/` with the file loaded.
 - [ ] **Installable app (PWA) with Share Target** so customers can share a PDF straight from WhatsApp to `/print/`.
 - [ ] **Photo gallery** section on the main site (needs photos of the shop).
 - [ ] More services on the main site: Template design, Online application, Social-media post.

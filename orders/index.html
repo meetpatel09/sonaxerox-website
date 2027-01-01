@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Orders — Sona Xerox</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* The rupee sign ₹ is shipped inside the page so it shows on EVERY PC — older Windows fonts don't have it and draw an empty box.
+     Only used for the single character U+20B9. Glyphs: Poppins (Indian Type Foundry), SIL Open Font License 1.1, subset. */
+  @font-face{font-family:'SX Rupee'; src:url(data:font/woff;base64,d09GRgABAAAAAASUAAwAAAAABgAABAEGAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAERAAAACAAAAAgRHZMdUdTVUIAAARkAAAALgAAADAfSCdrT1MvMgAAAZQAAABJAAAAYHoKfaRjbWFwAAAB6AAAACoAAAA0AAwhDGdseWYAAAIcAAAAsgAAALIx9YzcaGVhZAAAARwAAAA2AAAANiEMHORoaGVhAAABVAAAAB4AAAAkBtMBIGhtdHgAAAHgAAAACAAAAAgEbwAzbG9jYQAAAhQAAAAGAAAABgBZACZtYXhwAAABdAAAAB8AAAAgAHQAQ25hbWUAAALQAAABXgAAAvBBWl9ZcG9zdAAABDAAAAATAAAAIP+4ADIAAQAAAAQBBhsCqQJfDzz1AAMD6AAAAADYpKm+AAAAAOb6LooAAP/2AlMCvAAAAAcAAgAAAAAAAHicY2BkYGCR+reIIYWpmgEImIIZGBlQARMAUTIC+QAAeJxjYGRgYGBiUGFgZQABRiBbjoENyEoB8xkACR8AuAB4nGNgYQ5mnMDAysDA1MUUwcDA4A2hGeMYjBg9gHyQFFbgGeLmz3BAYafCThapf4sYUljymYqBwowgOSYVpl1ASoGBBQAAUwucAAAAAfQAAAJ7ADN4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxAC+Qo7//+HkPc9wPIMAF8vBzUAAAAAACYAWQAAAAUAAAAAAfQCvAADAAYACQAMAA8AABEhESEBIRcDNycBEQcTJwcB9P4MAaT+rKrIqqoBkKqMqqoCvP1EAor//tT///4CAf7//tT//wABADP/9gJTAroAIwAAARUzFSMOAiMVFDMyNTMGBiMiJjU1MjY2NyE1ITU1ITUhFSMB0oGGCT1zX3Z0VAFoYGNncm0yB/67AUn+twIggQIcEUJFTiJPh4JkZm5jjQ8xNUISWkNDAAAAeJydUl1Kw0AYnLRVrGDxBGXpgyhorVJ80KciFIVA1Yr42p80jdQkZJOWXscjeAJP4lHE2S8rmvRNwnYn883M9222AOpIUIVTqwN448qxg32+5biCBt4trqKJD4trUPi0eAu7+LJ4G01nx+I9p+UcWNzAReUG14gQY82uAXzMkTLlHB1ZCo9kPO53ooqpCaHlPSHzwtpEHD1k3OfkEqkfSlJKh8YlTvn49BpFhjHadEV4JWu4GXHG3Cm9a3LFXkcY4pmJD9TE7OcReUzLsMCIjnL1ih7TQxOnG1VVcnc5S4dPV5S/upOSznyHQE7W53ShnHlINCNaicJk54oF9wnfQ5lhSiY/nUeVkm/gifsWLveBdAwLyW4h4ZjMk7g1+Ui0Z5zbLPVnsmLfn2lGWHIFco4xf01lZe/CVE3fHu4Fp7wrtXFzmqnm3xGT1eypJa0td+2zPmCC+z/XN/Zld90AAHicY2BmAIP/WxmMGLAAACzCAeoAAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAB4nGNgZGBg4GLQYdBjYHZx8wlhEElJLTNikAOSiQxyDCxAWYb//xngAAClPAb2AAA=) format('woff'); unicode-range:U+20B9; font-weight:400; font-style:normal;}
+  @font-face{font-family:'SX Rupee Bold'; src:url(data:font/woff;base64,d09GRgABAAAAAAScAAwAAAAABiAABAEGAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAETAAAACAAAAAgRHZMdUdTVUIAAARsAAAALgAAADAfSCdrT1MvMgAAAZQAAABKAAAAYHtDgKRjbWFwAAAB6AAAACoAAAA0AAwhDGdseWYAAAIcAAAAsgAAALI00HhTaGVhZAAAARwAAAA2AAAANiDxHPBoaGVhAAABVAAAAB4AAAAkBrcA+2htdHgAAAHgAAAACAAAAAgESgAmbG9jYQAAAhQAAAAGAAAABgBZACZtYXhwAAABdAAAAB8AAAAgAHQAQm5hbWUAAALQAAABZgAAAxBErmHEcG9zdAAABDgAAAATAAAAIP+4ADIAAQAAAAQBBgzqxwxfDzz1AAMD6AAAAADYpKnIAAAAAOb6LooAAP/2AjcCvgABAAcAAgAAAAAAAHicY2BkYGCR+reIIYUpjAEImMwZGBlQARMAS4ECuAAAeJxjYGRgYGBiUGZgZQABRiBbjoENyEoB8xkACQYAtwB4nGNgYc5k2sPAysDA1MUUwcDA4A2hGeMYjBj9gHwGDgbswDPEzZ9hgcJOhZ0sUv8WMaSw5DMVA4UZQXJMekwHgZQCAwsAFwgL2QAAAfQAAAJWACZ4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxAC+Qo7//+HkPc9wPIMAF8vBzUAAAAAACYAWQAAAAUAAAAAAfQCvAADAAYACQAMAA8AABEhESEBIRcDNycBEQcTJwcB9P4MAaT+rKrIqqoBkKqMqqoCvP1EAor//tT///4CAf7//tT//wABACb/9gI3Ar4AIgAAARUzFSMGBiMVFBYzMjY1MwYGIyImNTUyNjY3ITUhNSE1IRUB4lVbEHx3HiUjHp4Eb2hwd2hjMQj+6QEc/uQCEQJLPGhZXSgnKyoqZXB1dYEJHSBoPHNzAAAAeJydUk1Lw0AUnLRVrKBHD56CB6mitUrxoKcqFIRA1Yp4bWuaVGoSuklL/46/w6M/xx/hvJcNGkUPEjZvdnbmvbcfAOqYoQqnVgfwwpFjB9uc5biCNbxaXEUDbxbXsI93i1ew7mxZvIpdx7V4w9lxuhZv4rQS4hIxEixZdYIAIVK4OEFLh4s7Mj7jtaoSaiIYnc/IPHFtpI4OMsaQ3EzXG5oppcPgDEf8AnpFkWGIJl0xnskKNybOmPeR3iW5cq099PHAjLfUJKwn3VxQMaW+iL8rzplBKhqy6R86YX32mHE2YB9t9tji11bPp6PQH37TyzlNdOddKiI9kz7RmGihCqmWK6aMI84j7Upq57v3qXL1jHx1X8Fj7GnlqJTZK2U4IHOvbkM+Vu0x+5fhfumsXLfoZoA5x0T3MeRfVhb2rmRV6nZwozjlXbo/btYwq7yehKxhTaPZmvoWAq73mMH7n+sDaRp8nQAAeJxjYGYAg/9bGYwYsAAALMIB6gAAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAHicY2BkYGDgYtBh0GNgdnHzCWEQSUktM2KQA5KJDHIMLEBZhv//GeAAAKU8BvYAAA==) format('woff'); unicode-range:U+20B9; font-weight:400; font-style:normal;}
+
+  :root{
+    --paper:#FBFAF6; --ink:#161616; --cyan:#00A3C4; --magenta:#E0218A; --yellow:#FFC400; --gray:#605F59; --line:#E4E2D9;
+    --ok:#14713F; --ok-bg:#EAF5EE; --warn:#8A5600; --bad:#A81C1C; --bad-bg:#FBECEC;
+    --display:"SX Rupee Bold","Bricolage Grotesque","Hind Vadodara",sans-serif;
+    --body:"SX Rupee","Archivo","Hind Vadodara",sans-serif;
+    --gu:"SX Rupee","Hind Vadodara","Archivo",sans-serif;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  body[data-lang="gu"]{font-family:var(--gu);}
+  .cmyk-bar{display:flex; height:8px; width:100%;}
+  .cmyk-bar span{flex:1;}
+  .cmyk-bar span:nth-child(1){background:var(--cyan);}
+  .cmyk-bar span:nth-child(2){background:var(--magenta);}
+  .cmyk-bar span:nth-child(3){background:var(--yellow);}
+  .cmyk-bar span:nth-child(4){background:var(--ink);}
+  header{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; max-width:960px; margin:0 auto;}
+  header h1{font-family:var(--display); font-size:1.1rem;}
+  .lang-toggle{border:1.5px solid var(--ink); background:transparent; border-radius:999px; font:600 .8rem var(--body); padding:6px 12px; cursor:pointer;}
+  main{max-width:960px; margin:0 auto; padding:8px 20px 40px;}
+  h2{font-family:var(--display); font-size:1.6rem; margin:16px 0 6px;}
+
+  /* ---- order screen + business report ---- */
+  :root{--night:#171613; --night-2:#25231F; --night-line:#3A3832; --night-text:#BDB9AE; --cy:#007F9C; --cy-night:#1FA6C9; --mg:#C4006F;
+    --lift:0 1px 2px rgba(22,22,22,.05), 0 14px 30px -18px rgba(22,22,22,.28);}
+  body{background:#F5F3ED;}
+  [hidden]{display:none !important;}
+  header{max-width:1140px; padding:14px 18px; flex-wrap:nowrap;}
+  main{max-width:1140px; padding:6px 18px calc(48px + env(safe-area-inset-bottom, 0px));}
+  h1{font-family:var(--display); font-size:1.75rem; line-height:1.25; letter-spacing:0;}
+  button{font-family:inherit; font-size:1rem; font-weight:600; line-height:1.25; cursor:pointer; min-height:46px; padding:10px 18px; border-radius:12px; border:1px solid #CFCBC0; background:#fff; color:var(--ink); transition:background .15s, border-color .15s, transform .1s;}
+  button:hover:not(:disabled){border-color:var(--ink);}
+  button:active:not(:disabled){transform:scale(.98);}
+  button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, .plot:focus-visible, .heat:focus-visible{outline:3px solid var(--cyan); outline-offset:3px;}
+  button:disabled{opacity:.45; cursor:default;}
+  .pri{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .pri:hover:not(:disabled){background:#33312D;}
+  svg.ic{width:20px; height:20px; display:block; flex:none;}
+
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:1.05rem; font-weight:700; white-space:nowrap;}
+  .brand i{display:grid; grid-template-columns:repeat(2, 11px); gap:3px;}
+  .brand i b{width:11px; height:11px; border-radius:50%;}
+  .seg{display:inline-flex; background:#E7E3D9; border-radius:13px; padding:3px;}
+  .seg button{border:0; background:transparent; min-height:44px; padding:8px 16px; border-radius:10px; font-size:.95rem; color:#4A4842; white-space:nowrap;}
+  .seg [aria-pressed="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(22,22,22,.18);}
+  #langBtn{border:0; background:transparent; padding:8px 4px; min-height:44px; font-size:.92rem; text-decoration:underline; text-underline-offset:4px;}
+
+  .login{max-width:430px; margin:9vh auto 0; text-align:center; background:#fff; border-radius:22px; box-shadow:var(--lift); padding:40px 26px 28px;}
+  .login h2{margin:0 0 6px; font-size:1.75rem;}
+  .login p{color:var(--gray); margin-bottom:24px;}
+  .gbtn{display:flex; justify-content:center; min-height:44px;}
+  .err{color:var(--bad); font-weight:600; margin-top:16px; min-height:1.5em;}
+
+  .headline{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; margin:8px 0 16px;}
+  .pc{font-weight:600; font-size:.92rem; border-radius:999px; padding:6px 14px 6px 12px; background:#DFF1E6; color:#0F5E34; display:flex; align-items:center; gap:9px;}
+  .pc::before{content:""; width:9px; height:9px; border-radius:50%; background:#1C9A57; flex:none;}
+  .pc.off{background:var(--bad-bg); color:var(--bad); border-radius:12px;}
+  .pc.off::before{background:var(--bad);}
+
+  /* the dark panel: a halftone fade, like a print screen, in the corner */
+  .night{position:relative; background:var(--night); color:#fff; border-radius:22px; padding:22px 24px; overflow:hidden; box-shadow:var(--lift);}
+  .night::before{content:""; position:absolute; right:0; top:0; width:260px; height:170px; background:radial-gradient(circle, var(--cy-night) 1.6px, transparent 2.1px) 0 0/11px 11px; opacity:.5; -webkit-mask-image:radial-gradient(circle at 100% 0, #000, transparent 72%); mask-image:radial-gradient(circle at 100% 0, #000, transparent 72%); pointer-events:none;}
+  .night > *{position:relative;}
+  .sum{display:grid; grid-template-columns:repeat(3, minmax(0, auto)); justify-content:start; gap:10px 72px;}
+  .sum::before{width:190px;}
+  .hero::before{opacity:.32;}
+  .sum span{color:var(--night-text); font-size:.95rem;}
+  .sum b{display:block; font-family:var(--display); font-weight:700; font-size:2.5rem; line-height:1.15;}
+
+  .tabs{position:sticky; top:0; z-index:4; background:#F5F3ED; padding:12px 0 10px;}
+  .tabs .seg{display:flex;}
+  .tabs button{flex:1; padding:8px 6px; display:flex; align-items:center; justify-content:center; gap:8px;}
+  .tabs em{font-style:normal; font-size:.85rem; min-width:24px; padding:1px 7px; border-radius:999px; background:rgba(22,22,22,.09); font-variant-numeric:tabular-nums;}
+  .tabs em.hot{background:var(--mg); color:#fff;}
+  .msg{background:var(--bad-bg); color:var(--bad); font-weight:600; border-radius:12px; padding:12px 16px; margin:4px 0 10px;}
+
+  .list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:16px; padding:4px 0 26px;}
+  .card{position:relative; background:#fff; border-radius:18px; box-shadow:var(--lift); padding:18px 18px 16px; display:flex; flex-direction:column;}
+  .card.failed{box-shadow:0 0 0 2px var(--bad), var(--lift);}
+  .card .top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .card .top b{font-family:var(--display); font-weight:700; font-size:1.85rem; line-height:1.2;}
+  .card .what{display:flex; gap:9px; align-items:flex-start; margin-top:6px; font-size:1.02rem; font-weight:500;}
+  .ink{position:relative; flex:none; width:20px; height:20px; margin-top:.15em;}
+  .ink::before{content:""; position:absolute; inset:3px; border-radius:50%; background:var(--ink);}
+  .ink.colour::before{inset:auto; width:12px; height:12px; left:4px; top:0; background:var(--cyan); box-shadow:-4px 7px 0 #E0218A, 4px 7px 0 var(--yellow); mix-blend-mode:multiply;}
+  .card .person{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;}
+  .card .who{color:var(--gray); font-size:.94rem;}
+  .card .contact{display:flex; gap:8px; flex:none;}
+  .icon{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#F1EEE6; color:var(--ink); transition:background .15s;}
+  .icon:hover{background:#E4E0D4;}
+  .icon.wa{color:#0F7A45;}
+  .card .note{align-self:flex-start; font-weight:600; font-size:.92rem; border-radius:9px; padding:5px 11px; margin-top:8px; background:#FBF0DA; color:#704700;}
+  .card.failed .note{background:var(--bad-bg); color:var(--bad);}
+  .card .note.good{background:#DFF1E6; color:#0F5E34;}
+  /* tear line of a ticket, with the two notches */
+  .card .act{position:relative; display:flex; gap:10px; margin:16px -18px 0; padding:16px 18px 0; border-top:2px dashed #DAD6CA;}
+  .card .act::before, .card .act::after{content:""; position:absolute; top:-10px; width:18px; height:18px; border-radius:50%; background:#F5F3ED;}
+  .card .act::before{left:-9px; clip-path:inset(0 0 0 9px);} .card .act::after{right:-9px; clip-path:inset(0 9px 0 0);}
+  .card .act .pri{flex:1;}
+  .spacer{flex:1;}
+  .empty{grid-column:1/-1; text-align:center; color:var(--gray); padding:64px 10px; font-size:1.05rem;}
+
+  .settings{background:#fff; border-radius:18px; box-shadow:var(--lift); padding:20px 20px 10px; scroll-margin-top:76px; outline:0;}
+  .settings h2{font-family:var(--display); font-size:1.3rem; line-height:1.35; margin:0 0 2px;}
+  .rules{display:grid; grid-template-columns:1fr 1fr; gap:0 40px; margin-top:10px;}
+  .rule{display:flex; align-items:center; gap:12px; border-top:1px solid var(--line);}
+  .rule:first-child{grid-column:1/-1; border-top:0; background:#F5F3ED; border-radius:12px; padding:0 14px; margin-bottom:8px;}
+  .rule:nth-child(2), .rule:nth-child(3){border-top:0;}
+  .rule label{flex:1; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; padding:10px 0; cursor:pointer; font-weight:600;}
+  .rule select{font:inherit; font-weight:600; min-height:44px; border:1px solid #CFCBC0; border-radius:10px; background:#fff; color:var(--ink); padding:6px 8px; cursor:pointer;}
+  .rule select:focus-visible{outline:3px solid var(--cyan); outline-offset:2px;} .rule select:disabled{opacity:.5; cursor:default;}
+  .rule.covered{opacity:.5;} .rule.covered label{cursor:default;} .rule.covered select{opacity:1;}
+  .rule small{display:block; color:var(--gray); font-size:.9rem; font-weight:400; line-height:1.4;}
+  .settings input{appearance:none; -webkit-appearance:none; flex:none; width:50px; height:30px; border-radius:999px; background:#8F8B80; position:relative; cursor:inherit; transition:background .18s;}
+  .settings input::after{content:""; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform .18s;}
+  .settings input:checked{background:#157A48;} .settings input:checked::after{transform:translateX(20px);}
+  .state{background:#FBF0DA; color:#704700; font-weight:600; border-radius:10px; padding:10px 14px; margin:6px 0 10px;}
+  .headline .right{display:flex; align-items:center; gap:10px;} #toRules{border:0; padding:0; min-height:44px; background:#E7E3D9;}
+  .me{margin:18px 4px 0; justify-content:space-between; color:var(--gray); font-size:.9rem; display:flex; gap:14px; align-items:center; overflow-wrap:anywhere;}
+
+  /* ---- report ---- */
+  .hint{color:var(--gray); font-size:.93rem;}
+  #repBody{transition:opacity .15s;} #repBody.old{opacity:.45;}
+  .grid12{display:grid; grid-template-columns:repeat(12, 1fr); gap:16px; margin-top:16px;}
+  .c4{grid-column:span 4;} .c5{grid-column:span 5;} .c7{grid-column:span 7;} .c12{grid-column:1/-1;}
+  .stack{display:flex; flex-direction:column; gap:16px; min-width:0;} .stack > .panel:first-child{flex:1;}
+  .keys{display:flex; flex-wrap:wrap; gap:2px 16px;} .keys span{display:flex; align-items:center; gap:7px;} .keys span::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--k);}
+  .hero{display:grid; grid-template-columns:minmax(240px, 1fr) 2.6fr; gap:10px 36px; padding:26px 28px 12px;}
+  .hero .fig > span{color:var(--night-text); font-size:1rem;}
+  .hero .fig > b{display:block; font-family:var(--display); font-weight:800; font-size:clamp(3rem, 5.4vw, 4.2rem); line-height:1.08; margin:2px 0 10px;}
+  .hero .best{color:var(--night-text); font-size:.95rem; margin-top:12px;}
+  .hero .best b{color:#fff; font-weight:600;}
+  .delta{display:inline-block; font-size:.9rem; font-weight:600; color:var(--gray);}
+  .delta.up{color:#0F6B3B;} .delta.down{color:var(--bad);}
+  .night .delta{border-radius:9px; padding:5px 11px; background:var(--night-2); color:#fff;}
+  .night .delta.up{background:#123D28; color:#8FE3B4;} .night .delta.down{background:#4A1B1B; color:#FFB9B4;}
+  .hero details{grid-column:1/-1;}
+  .panel{background:#fff; border-radius:18px; box-shadow:var(--lift); padding:18px 20px; min-width:0;}
+  .night.panel{background:var(--night); border-radius:22px; padding:26px 28px 12px;}
+  .panel h2{font-family:var(--body); font-size:1.1rem; font-weight:700; line-height:1.35; margin:0;}
+  .stat > span{color:var(--gray); font-size:.95rem; display:block;}
+  .stat > b{display:block; font-family:var(--display); font-weight:700; font-size:2.2rem; line-height:1.2;}
+  .stat .sub{color:var(--gray); font-size:.92rem;}
+  .spark{display:block; width:100%; height:44px; margin-top:10px; overflow:visible;}
+  .strip{display:grid; grid-template-columns:repeat(3, 1fr); padding:0;}
+  .strip .stat{padding:16px 20px;} .strip .stat + .stat{border-left:1px solid var(--line);}
+  .strip .stat > b{font-size:1.6rem;}
+
+  .plot{position:relative; padding-left:52px; border-radius:6px; min-width:0;}
+  .bars{position:relative; height:190px; display:flex; border-bottom:1px solid #B9B6AC;}
+  .grid{position:absolute; left:0; right:0; border-top:1px solid var(--line);}
+  .grid span{position:absolute; right:100%; margin-right:10px; transform:translateY(-50%); font-size:.8rem; color:var(--gray); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .night .bars{border-color:#6B675D;} .night .grid{border-color:var(--night-line);} .night .grid span, .night .xs span{color:var(--night-text);}
+  .slot{position:relative; flex:1; display:flex; align-items:flex-end; justify-content:center; padding:0 1px;}
+  .slot i{display:block; width:100%; max-width:24px; background:var(--cy-night); border-radius:4px 4px 0 0; transform-origin:bottom; animation:grow .5s cubic-bezier(.2,.8,.2,1) both;}
+  .slot.on i{background:#fff;}
+  @keyframes grow{from{transform:scaleY(0);}}
+  @media (prefers-reduced-motion:reduce){.slot i{animation:none;} *{transition:none !important;}}
+  .xs{display:flex; margin-top:6px;}
+  .xs span{flex:1; width:0; display:flex; justify-content:center; white-space:nowrap; font-size:.8rem; color:var(--gray);}
+  .xs.many span:last-child{justify-content:flex-end;}
+  .tip{position:absolute; z-index:5; background:#fff; color:var(--ink); border-radius:10px; padding:7px 12px; font-size:.88rem; line-height:1.35; white-space:nowrap; pointer-events:none; box-shadow:0 6px 24px rgba(0,0,0,.3);}
+  .tip b{display:block; font-size:1.05rem;}
+
+  .busy{display:grid; grid-template-columns:auto minmax(0, 1fr); gap:18px 40px; margin-top:14px; align-items:center;}
+  .busy .stat + .stat{margin-top:16px;}
+  .busy .stat > b{font-size:1.5rem;}
+  .heat{position:relative; display:grid; gap:3px; border-radius:6px;}
+  .heat span{font-size:.8rem; color:var(--gray); white-space:nowrap; align-self:center;}
+  .heat .hx{width:0; overflow:visible;}
+  .heat i{display:block; height:26px; border-radius:5px; background:#F1EEE6;}
+  .heat i.on{outline:2px solid var(--ink); outline-offset:1px;}
+  .scale{display:flex; align-items:center; justify-content:flex-end; gap:4px; margin-top:12px; font-size:.82rem; color:var(--gray);}
+  .scale i{width:18px; height:12px; border-radius:3px;} .scale span{margin:0 5px;}
+
+  .split{display:flex; gap:2px; height:32px; margin:16px 0 14px;}
+  .split i{display:flex; align-items:center; padding-left:10px; border-radius:6px; color:#fff; font:700 .9rem var(--body); min-width:4px;}
+  .kinds{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .kinds .stat > span{display:flex; align-items:center; gap:7px;}
+  .kinds .stat > span::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--k);}
+  .kinds .stat > b{font-size:1.6rem;}
+
+  .best5{list-style:none; margin-top:6px;}
+  .best5 li{display:grid; grid-template-columns:22px minmax(0, 1fr) auto 44px; gap:12px; align-items:center; padding:9px 0;}
+  .best5 li + li{border-top:1px solid var(--line);}
+  .best5 .no{font-family:var(--display); font-weight:700; color:var(--gray);}
+  .best5 .ph{font-weight:600; font-variant-numeric:tabular-nums;}
+  .best5 small{display:block; color:var(--gray); font-weight:400; font-size:.88rem;}
+  .best5 .rs{font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums;}
+
+  table{width:100%; border-collapse:collapse; font-size:.95rem; font-variant-numeric:tabular-nums; margin-bottom:12px;}
+  th, td{text-align:right; padding:8px 0 8px 10px; border-top:1px solid var(--night-line);}
+  th{font-weight:500; color:var(--night-text); border-top:0;}
+  th:first-child, td:first-child{text-align:left; padding-left:0;}
+  summary{cursor:pointer; min-height:44px; display:inline-flex; align-items:center; font-size:.92rem; font-weight:600; text-decoration:underline; text-underline-offset:4px;}
+  .foot{margin:18px 2px 0;}
+
+  @media (max-width:760px){
+    .brand span{display:none;} header{gap:10px;} .seg button{padding:8px 13px;}
+    h1{font-size:1.5rem;} .night{padding:18px 20px;} .sum{grid-template-columns:repeat(3, 1fr); gap:8px; justify-content:stretch;} .sum::before{width:110px; height:64px;} .sum b{font-size:1.75rem;} .sum span{font-size:.86rem;}
+    .rules{grid-template-columns:minmax(0, 1fr);} .rule:nth-child(3){border-top:1px solid var(--line);} .settings{padding:18px 16px 8px;} .headline .right{gap:8px;} .pc{font-size:.86rem; padding:6px 11px 6px 10px;}
+    .grid12{gap:12px; margin-top:12px;} .c4{grid-column:span 6;} .c4.last{grid-column:1/-1;} .c5, .c7{grid-column:1/-1;} .stack{gap:12px;}
+    .night.panel{padding:20px 18px 8px;} .hero{grid-template-columns:minmax(0, 1fr); gap:18px;}
+    .hero .plot{padding-left:46px;} .bars{height:160px;} .grid span{margin-right:7px;}
+    .panel{padding:16px;} .stat > b{font-size:1.9rem;} .strip{padding:0;} .strip .stat{padding:14px 12px;} .strip .stat > b{font-size:1.3rem;} .strip .stat > span{font-size:.85rem;}
+    #ranges{display:flex; width:100%;} #ranges button{flex:1; padding:8px 2px;}
+    .busy{grid-template-columns:minmax(0, 1fr);} .busy .facts{display:grid; grid-template-columns:1fr 1fr; gap:14px;} .busy .stat + .stat{margin-top:0;} .busy .stat > b{font-size:1.25rem;}
+    .heat{gap:2px;} .heat i{border-radius:4px;}
+  }
+</style>
+</head>
+<body data-lang="gu">
+<div class="cmyk-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header>
+  <div class="brand"><i aria-hidden="true"><b style="background:#00A3C4"></b><b style="background:#E0218A"></b><b style="background:#FFC400"></b><b style="background:#161616"></b></i><span>Sona Xerox</span></div>
+  <nav class="seg" id="views" hidden><button type="button" data-view="orders" data-i="title"></button><button type="button" data-view="report" data-i="report"></button></nav>
+  <button id="langBtn" type="button">English</button>
+</header>
+<main>
+  <section class="login" id="login" hidden>
+    <h2 data-i="loginTitle">સ્ટાફ લોગિન</h2>
+    <p data-i="loginText">દુકાનના Google એકાઉન્ટથી લોગિન કરો.</p>
+    <div class="gbtn" id="gbtn"></div>
+    <div class="err" id="loginErr" role="alert"></div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="headline"><h1 data-i="repTitle"></h1><div class="seg" id="ranges">
+      <button type="button" data-range="7" data-i="r7"></button>
+      <button type="button" data-range="30" data-i="r30"></button>
+      <button type="button" data-range="91" data-i="r91"></button>
+      <button type="button" data-range="year" data-i="ryear"></button>
+    </div></div>
+    <div class="msg" id="repMsg" role="alert" hidden></div>
+    <div id="repBody"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="headline"><h1 data-i="title"></h1><div class="right"><div class="pc" id="pc" role="status"></div><button type="button" class="icon" id="toRules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
+    <div class="night sum">
+      <div><b id="nToday">0</b><span data-i="sumToday">આજના ઓર્ડર</span></div>
+      <div><b id="nMoney">₹0</b><span data-i="sumMoney">આજે મળેલા પૈસા</span></div>
+      <div><b id="nReady">₹0</b><span data-i="sumReady">લેવાના બાકી</span></div>
+    </div>
+    <div class="tabs" id="tabs"><div class="seg">
+      <button type="button" data-tab="wait"></button>
+      <button type="button" data-tab="ready"></button>
+      <button type="button" data-tab="done"></button>
+    </div></div>
+    <div class="msg" id="msg" role="alert" hidden></div>
+    <div class="list" id="list"></div>
+    <section class="settings" id="rules" tabindex="-1" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle" data-i="rulesTitle"></h2><p class="hint" data-i="rulesHelp"></p>
+      <div class="rules">
+        <div class="rule" data-rule="all"><label><span><span data-i="r_all"></span><small data-i="s_all"></small></span><input type="checkbox" role="switch"></label></div>
+        <div class="rule" data-rule="big"><label><span><span data-i="r_big" id="bigName"></span><small data-i="s_big"></small></span></label><select id="bigPages"></select><input type="checkbox" role="switch" aria-labelledby="bigName"></div>
+        <div class="rule" data-rule="colour"><label><span><span data-i="r_colour"></span><small data-i="s_colour"></small></span><input type="checkbox" role="switch"></label></div>
+        <div class="rule" data-rule="repeat"><label><span><span data-i="r_repeat"></span><small data-i="s_repeat"></small></span><input type="checkbox" role="switch"></label></div>
+        <div class="rule" data-rule="closed"><label><span><span data-i="r_closed"></span><small data-i="s_closed"></small></span><input type="checkbox" role="switch"></label></div>
+        <div class="rule" data-rule="rush"><label><span><span data-i="r_rush"></span><small data-i="s_rush"></small></span><input type="checkbox" role="switch"></label></div>
+      </div>
+      <p class="state" id="rulesState" role="status" hidden></p>
+    </section>
+      <div class="me"><span id="me"></span><button type="button" id="signOut" data-i="signOut">લોગ આઉટ</button></div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  /* ============================================================
+     SETTINGS — both values are public by design (the backend decides who may sign in)
+     ============================================================ */
+  var BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoNpxnHM8PwyGV90xdcgkut8md988byKOvALWYWFX3pdaSD7NqHWQdN0Jexnxr-hHw/exec";
+  var GOOGLE_CLIENT_ID = "961601223289-qr1if2uvhgm3mjkkhjf6igoi78g6c6an.apps.googleusercontent.com";   // from Google Cloud Console, ends with .apps.googleusercontent.com
+  var GSI_URL = "https://accounts.google.com/gsi/client";
+  var REFRESH_MS = 15000;
+  var PC_OFF_AFTER = 120;             // seconds without a sign of life from the shop PC
+
+  var $ = function(id){ return document.getElementById(id); };
+  var LS_LANG = 'sx_lang', LS_SESSION = 'sx_staff';
+
+  var T = {
+    title:     {en:'Orders', gu:'ઓર્ડર'},
+    loginTitle:{en:'Staff login', gu:'સ્ટાફ લોગિન'},
+    loginText: {en:'Sign in with the shop’s Google account.', gu:'દુકાનના Google એકાઉન્ટથી લોગિન કરો.'},
+    notSet:    {en:'Google sign-in is not set up yet.', gu:'Google લોગિન હજુ ગોઠવ્યું નથી.'},
+    noGoogle:  {en:'Google sign-in could not load. Check the internet and open the page again.', gu:'Google લોગિન ખૂલ્યું નહીં. ઇન્ટરનેટ તપાસો અને પેજ ફરી ખોલો.'},
+    checking:  {en:'Checking…', gu:'તપાસી રહ્યા છીએ…'},
+    notAllowed:{en:'This Gmail is not allowed. Choose another account.', gu:'આ Gmail ને પરવાનગી નથી. બીજું એકાઉન્ટ પસંદ કરો.'},
+    loginFail: {en:'Sign-in did not work. Try again.', gu:'લોગિન થયું નહીં. ફરી પ્રયત્ન કરો.'},
+    again:     {en:'Please sign in again.', gu:'ફરી લોગિન કરો.'},
+    pcOn:      {en:'Shop PC is on', gu:'દુકાનનું PC ચાલુ છે'},
+    pcOff:     {en:'Shop PC is off since {t}. Orders will print when it is on.', gu:'દુકાનનું PC {t}થી બંધ છે. PC ચાલુ થશે ત્યારે પ્રિન્ટ થશે.'},
+    pcNever:   {en:'Shop PC is off. Orders will print when it is on.', gu:'દુકાનનું PC બંધ છે. PC ચાલુ થશે ત્યારે પ્રિન્ટ થશે.'},
+    mins:      {en:'{n} min', gu:'{n} મિનિટ'},
+    hours:     {en:'{n} h', gu:'{n} કલાક'},
+    sumToday:  {en:'Orders today', gu:'આજના ઓર્ડર'},
+    sumMoney:  {en:'Collected today', gu:'આજે મળેલા પૈસા'},
+    sumReady:  {en:'Still to collect', gu:'લેવાના બાકી'},
+    wait:      {en:'Waiting', gu:'રાહમાં'},
+    ready:     {en:'Ready', gu:'તૈયાર'},
+    done:      {en:'Done', gu:'પૂરા'},
+    emptyWait: {en:'No order is waiting.', gu:'કોઈ ઓર્ડર રાહમાં નથી.'},
+    emptyReady:{en:'No printed order to collect.', gu:'લેવાના બાકી ઓર્ડર નથી.'},
+    emptyDone: {en:'Nothing finished today yet.', gu:'આજે હજુ કોઈ ઓર્ડર પૂરો થયો નથી.'},
+    loading:   {en:'Loading orders…', gu:'ઓર્ડર આવી રહ્યા છે…'},
+    page:      {en:'{n} page', gu:'{n} પેજ'},
+    pages:     {en:'{n} pages', gu:'{n} પેજ'},
+    copy:      {en:'{n} copy', gu:'{n} કોપી'},
+    copies:    {en:'{n} copies', gu:'{n} કોપી'},
+    bw:        {en:'B&W', gu:'બ્લેક & વ્હાઇટ'},
+    colour:    {en:'Colour', gu:'કલર'},
+    single:    {en:'One side', gu:'એક બાજુ'},
+    double:    {en:'Both sides', gu:'બંને બાજુ'},
+    why_big:   {en:'Big order ({n} pages)', gu:'મોટો ઓર્ડર ({n} પેજ)'},
+    why_colour:{en:'Colour print', gu:'કલર પ્રિન્ટ'},
+    why_repeat:{en:'This number has other open orders', gu:'આ નંબરના બીજા ઓર્ડર બાકી છે'},
+    why_closed:{en:'Came when the shop was closed', gu:'દુકાન બંધ હતી ત્યારે આવ્યો'},
+    why_rush:  {en:'Many orders came in one hour', gu:'એક કલાકમાં ઘણા ઓર્ડર આવ્યા'},
+    printing:  {en:'Printing…', gu:'પ્રિન્ટ થાય છે…'},
+    queued:    {en:'Will print when the shop PC is on', gu:'PC ચાલુ થશે ત્યારે પ્રિન્ટ થશે'},
+    failed:    {en:'Print failed. Check the printer first.', gu:'પ્રિન્ટ થઈ નહીં. પહેલા પ્રિન્ટર તપાસો.'},
+    fileGone:  {en:'The file is deleted. Ask the customer to send it again.', gu:'ફાઇલ કાઢી નાખી છે. ગ્રાહકને ફરી મોકલવા કહો.'},
+    paid:      {en:'Paid and given', gu:'પૈસા મળ્યા, પ્રિન્ટ આપી'},
+    rejected:  {en:'Rejected', gu:'રદ કર્યો'},
+    bPrint:    {en:'Print', gu:'પ્રિન્ટ કરો'},
+    bRetry:    {en:'Print again', gu:'ફરી પ્રિન્ટ કરો'},
+    bReject:   {en:'Reject', gu:'રદ કરો'},
+    bGive:     {en:'Paid and given', gu:'પૈસા મળ્યા, આપી દીધું'},
+    bUndo:     {en:'Undo', gu:'પાછું લો'},
+    call:      {en:'Call', gu:'ફોન કરો'},
+    rulesTitle:{en:'Which orders should ask you first?', gu:'કયા ઓર્ડર તમને પૂછીને પ્રિન્ટ કરવા?'},
+    rulesHelp: {en:'On: the order waits here for you. Off: it prints by itself.', gu:'ચાલુ: ઓર્ડર અહીં તમારી રાહ જુએ. બંધ: જાતે પ્રિન્ટ થાય.'},
+    r_all:     {en:'Every order', gu:'દરેક ઓર્ડર'},
+    s_all:     {en:'Nothing prints until you press Print', gu:'તમે પ્રિન્ટ દબાવો પછી જ પ્રિન્ટ થાય'},
+    r_big:     {en:'Big orders', gu:'મોટા ઓર્ડર'},
+    s_big:     {en:'More pages than this (pages × copies)', gu:'આનાથી વધુ પેજ (પેજ × કોપી)'},
+    r_colour:  {en:'Colour prints', gu:'કલર પ્રિન્ટ'},
+    s_colour:  {en:'Any colour order', gu:'કોઈ પણ કલર ઓર્ડર'},
+    r_repeat:  {en:'Many orders from one number', gu:'એક જ નંબરના વધારે ઓર્ડર'},
+    s_repeat:  {en:'2 orders of that number are still open', gu:'એ નંબરના 2 ઓર્ડર હજી બાકી હોય ત્યારે'},
+    r_closed:  {en:'Shop is closed', gu:'દુકાન બંધ હોય ત્યારે'},
+    s_closed:  {en:'Before 7:30 AM or after 7:00 PM', gu:'સવારે 7:30 પહેલાં કે સાંજે 7:00 પછી'},
+    r_rush:    {en:'Sudden rush', gu:'અચાનક ઘણા ઓર્ડર'},
+    s_rush:    {en:'More than 20 orders in one hour', gu:'એક કલાકમાં 20 થી વધુ ઓર્ડર'},
+    rulesAll:  {en:'“Every order” is on, so all orders wait for you.', gu:'“દરેક ઓર્ડર” ચાલુ છે, એટલે બધા ઓર્ડર તમારી રાહ જોશે.'},
+    rulesNone: {en:'Everything is off: all orders print by themselves, colour too.', gu:'બધું બંધ છે: બધા ઓર્ડર જાતે પ્રિન્ટ થશે, કલર પણ.'},
+    signOut:   {en:'Sign out', gu:'લોગ આઉટ'},
+    eConn:     {en:'No connection. Trying again by itself.', gu:'ઇન્ટરનેટ મળતું નથી. જાતે ફરી પ્રયત્ન થશે.'},
+    eAct:      {en:'That did not go through. Check the internet and tap again.', gu:'આ થયું નહીં. ઇન્ટરનેટ તપાસો અને ફરી દબાવો.'},
+    eChanged:  {en:'{k} was already changed. The list is up to date now.', gu:'{k} પહેલેથી બદલાઈ ગયો છે. હવે લિસ્ટ તાજું છે.'},
+    eGone:     {en:'The file of {k} is already deleted.', gu:'{k} ની ફાઇલ કાઢી નાખેલી છે.'},
+    report:    {en:'Report', gu:'રિપોર્ટ'},
+    repTitle:  {en:'Business report', gu:'ધંધાનો રિપોર્ટ'},
+    r7:        {en:'7 days', gu:'7 દિવસ'},
+    r30:       {en:'30 days', gu:'30 દિવસ'},
+    r91:       {en:'3 months', gu:'3 મહિના'},
+    ryear:     {en:'1 year', gu:'1 વર્ષ'},
+    repNote:   {en:'Only online orders. Work done at the counter is not counted here.', gu:'ફક્ત ઓનલાઇન ઓર્ડર. કાઉન્ટર પર થયેલું કામ આમાં ગણાતું નથી.'},
+    repLoading:{en:'Making the report…', gu:'રિપોર્ટ બની રહ્યો છે…'},
+    repFail:   {en:'The report did not load. Check the internet and choose the period again.', gu:'રિપોર્ટ ખૂલ્યો નહીં. ઇન્ટરનેટ તપાસો અને સમય ફરી પસંદ કરો.'},
+    repEmpty:  {en:'No orders in this period.', gu:'આ સમયમાં કોઈ ઓર્ડર નથી.'},
+    mMoney:    {en:'Money collected', gu:'મળેલા પૈસા'},
+    mOrders:   {en:'Orders', gu:'ઓર્ડર'},
+    mAvg:      {en:'Average order', gu:'સરેરાશ ઓર્ડર'},
+    mCust:     {en:'Customers', gu:'ગ્રાહક'},
+    mNew:      {en:'{n} new', gu:'{n} નવા'},
+    mBack:     {en:'{n} came back', gu:'{n} ફરી આવ્યા'},
+    mPaper:    {en:'Sheets used', gu:'કાગળ વપરાયા'},
+    mOpen:     {en:'Printed, not paid yet', gu:'પ્રિન્ટ થઈ, પૈસા બાકી'},
+    mOpenSub:  {en:'{n} orders', gu:'{n} ઓર્ડર'},
+    mOpenTip:  {en:'“Paid and given” was not pressed for these.', gu:'આમાં “પૈસા મળ્યા, આપી દીધું” દબાવ્યું નથી.'},
+    mRej:      {en:'Rejected', gu:'રદ કર્યા'},
+    vsUp:      {en:'▲ {p}% vs the {d} days before', gu:'▲ આગલા {d} દિવસ કરતાં {p}% વધુ'},
+    vsDown:    {en:'▼ {p}% vs the {d} days before', gu:'▼ આગલા {d} દિવસ કરતાં {p}% ઓછા'},
+    vsSame:    {en:'Same as the {d} days before', gu:'આગલા {d} દિવસ જેટલા જ'},
+    cDay:      {en:'Money each day', gu:'દરરોજના પૈસા'},
+    cWeek:     {en:'Money each week', gu:'દર અઠવાડિયાના પૈસા'},
+    cMonth:    {en:'Money each month', gu:'દર મહિનાના પૈસા'},
+    bestTime:  {en:'Best', gu:'સૌથી વધુ'},
+    cBusy:     {en:'When orders come in', gu:'ઓર્ડર ક્યારે આવે છે'},
+    bestDow:   {en:'Busiest day', gu:'સૌથી વધુ કામનો દિવસ'},
+    bestHour:  {en:'Busiest hour', gu:'સૌથી વધુ કામનો સમય'},
+    dowSub:    {en:'{n} orders on average', gu:'સરેરાશ {n} ઓર્ડર'},
+    less:      {en:'Fewer', gu:'ઓછા'},
+    more:      {en:'More', gu:'વધુ'},
+    cSplit:    {en:'Money from B&W and colour', gu:'બ્લેક & વ્હાઇટ અને કલરના પૈસા'},
+    splitSub:  {en:'{o} orders, {p} pages', gu:'{o} ઓર્ડર, {p} પેજ'},
+    cTop:      {en:'Best customers', gu:'સૌથી સારા ગ્રાહક'},
+    hMoney:    {en:'Money', gu:'પૈસા'},
+    hWhen:     {en:'Date', gu:'તારીખ'},
+    asTable:   {en:'Show as a table', gu:'ટેબલમાં જુઓ'},
+    nOrders:   {en:'{n} orders', gu:'{n} ઓર્ડર'},
+    eServer:   {en:'The order system did not answer properly. Trying again by itself.', gu:'ઓર્ડર સિસ્ટમે બરાબર જવાબ આપ્યો નહીં. જાતે ફરી પ્રયત્ન થશે.'}
+  };
+  var lang = 'gu';
+  function t(k, p){
+    var s = (T[k] || {})[lang] || k;
+    for(var x in p || {}) s = s.split('{' + x + '}').join(p[x]);
+    return s;
+  }
+  function store(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  function recall(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  var session = null, email = '', data = null, tab = 'wait', busy = {}, timer = null;
+  var view = 'orders', range = '30', report = null, reportErr = false, reportBusy = 0;
+  var message = null, loginMessage = null;               // {k, p}: kept as keys, so the language button changes them too
+  try{ var saved = JSON.parse(recall(LS_SESSION) || 'null'); if(saved){ session = saved.session; email = saved.email; } }catch(e){}
+
+  function call(body){
+    return fetch(BACKEND_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(body) })
+      .then(function(r){ return r.json(); });
+  }
+  // staff calls: an answer that is older than what is on screen is ignored, so the list never jumps back
+  function staffCall(body){
+    var mine = body.session = session;
+    return call(body).then(function(out){
+      if(mine !== session) throw { handled:true };         // signed out meanwhile
+      if(out.error === 'Sign in again'){ endSession({k:'again'}); throw { handled:true }; }
+      if(out.orders && (!data || out.now >= data.now)) data = out;
+      return out;
+    });
+  }
+
+  /* ============================================================
+     SIGN IN
+     ============================================================ */
+  var gsiLoading = false;
+  function drawGoogle(){
+    $('gbtn').textContent = '';
+    google.accounts.id.renderButton($('gbtn'), { theme:'outline', size:'large', width:280, locale:lang === 'gu' ? 'gu' : 'en' });
+  }
+  function showLogin(){
+    $('app').hidden = true; $('report').hidden = true; $('views').hidden = true; $('login').hidden = false;
+    if(!GOOGLE_CLIENT_ID){ loginMessage = {k:'notSet'}; return renderLogin(); }
+    renderLogin();
+    if(window.google && google.accounts) return drawGoogle();
+    if(gsiLoading) return;
+    gsiLoading = true;
+    var s = document.createElement('script');
+    s.src = GSI_URL; s.async = true;
+    s.onload = function(){
+      google.accounts.id.initialize({ client_id:GOOGLE_CLIENT_ID, callback:onGoogle });
+      drawGoogle();
+    };
+    s.onerror = function(){ gsiLoading = false; loginMessage = {k:'noGoogle'}; renderLogin(); };
+    document.head.appendChild(s);
+  }
+  function renderLogin(){ $('loginErr').textContent = loginMessage ? t(loginMessage.k) : ''; }
+  function onGoogle(res){
+    loginMessage = {k:'checking'}; renderLogin();
+    call({ action:'login', credential:res.credential }).then(function(out){
+      if(!out.ok){
+        loginMessage = {k: out.error === 'Not allowed' ? 'notAllowed' : (out.error === 'Login not set up' ? 'notSet' : 'loginFail')};
+        return renderLogin();
+      }
+      session = out.session; email = out.email; loginMessage = null;
+      store(LS_SESSION, JSON.stringify({ session:session, email:email }));
+      showApp();
+    }).catch(function(){ loginMessage = {k:'loginFail'}; renderLogin(); });
+  }
+  function endSession(why){
+    session = null; email = ''; data = null; busy = {}; message = null; view = 'orders'; report = null; reportErr = false;
+    clearTimeout(timer); store(LS_SESSION, null);
+    loginMessage = why || null; showLogin();
+  }
+  $('signOut').addEventListener('click', function(){
+    if(window.google && google.accounts) google.accounts.id.disableAutoSelect();
+    endSession();
+  });
+
+  /* ============================================================
+     THE LIST
+     ============================================================ */
+  function showApp(){ $('login').hidden = true; $('app').hidden = false; render(); refresh(); }
+
+  function refresh(){
+    clearTimeout(timer);
+    if(!session || document.hidden) return;              // the phone is in a pocket: start again when the page is looked at
+    staffCall({ action:'list' }).then(function(out){
+      if(out.ok){ if(message && message.auto) message = null; }
+      else message = {k:'eServer', auto:true};
+    }).catch(function(e){ if(!(e && e.handled)) message = {k:'eConn', auto:true}; })
+      .then(function(){ if(!session) return; render(); clearTimeout(timer); timer = setTimeout(refresh, REFRESH_MS); });
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+
+  function act(token, move){
+    if(busy[token]) return;
+    busy[token] = true; message = null; render();
+    staffCall({ action:'act', token:token, move:move }).then(function(out){
+      if(!out.ok) message = {k: out.error === 'File deleted' ? 'eGone' : (out.error === 'Already changed' || out.error === 'Order not found' ? 'eChanged' : 'eAct'), p:{k:token}};
+    }).catch(function(e){ if(!(e && e.handled)) message = {k:'eAct'}; })
+      .then(function(){ delete busy[token]; if(session){ render(); clearTimeout(timer); timer = setTimeout(refresh, REFRESH_MS); } });
+  }
+
+  [5, 10, 15, 20, 25].forEach(function(n){ var o = document.createElement('option'); o.value = n; $('bigPages').appendChild(o); });
+  $('rules').addEventListener('change', function(e){
+    var box = e.target, body = { action:'settings' }; message = null;
+    if(box === $('bigPages')) body.pages = Number(box.value);
+    else { body.rule = box.closest('.rule').dataset.rule; body.on = box.checked; }
+    box.dataset.saving = '1'; box.disabled = true;                    // stays as tapped until the backend has answered
+    staffCall(body)
+      .then(function(out){ if(!out.ok) message = {k:'eAct'}; })
+      .catch(function(e){ if(!(e && e.handled)) message = {k:'eAct'}; })
+      .then(function(){
+        delete box.dataset.saving; if(!session) return;
+        render(); box.focus({ preventScroll:true });
+        if(message) $('msg').scrollIntoView({ block:'center' });      // the message is at the top, the switches are at the bottom
+      });
+  });
+  $('toRules').addEventListener('click', function(){ $('rules').scrollIntoView({ block:'start' }); $('rules').focus({ preventScroll:true }); });
+  function renderRules(){
+    var on = data.rules, any = false;
+    document.querySelectorAll('.rule').forEach(function(r){
+      var k = r.dataset.rule, box = r.querySelector('input'), covered = on.all && k !== 'all';    // "every order" already covers the others
+      any = any || on[k]; r.classList.toggle('covered', covered);
+      if(!box.dataset.saving){ box.checked = on[k]; box.disabled = covered; }
+    });
+    var sel = $('bigPages'); sel.setAttribute('aria-label', t('s_big'));
+    [].forEach.call(sel.options, function(o){ o.textContent = t('pages', {n:o.value}); });
+    if(!sel.dataset.saving){ sel.value = on.pages; sel.disabled = on.all || !on.big; }
+    $('rulesState').hidden = any && !on.all; $('rulesState').textContent = on.all ? t('rulesAll') : (any ? '' : t('rulesNone'));
+  }
+
+  function tabOf(o){ return o.status === 'PRINTED' ? 'ready' : (o.status === 'DONE' || o.status === 'REJECTED' ? 'done' : 'wait'); }
+  function pcIsOn(){ return data && data.pcSeen !== null && data.pcSeen <= PC_OFF_AFTER; }
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+  // icons are fixed drawings from this file, never text from an order
+  var ICONS = {
+    call:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3.5h3.6l1.7 4.6-2.2 1.6a12.5 12.5 0 0 0 6.2 6.2l1.6-2.2 4.6 1.7V19a1.9 1.9 0 0 1-2 1.9A16.6 16.6 0 0 1 3.1 5.5 1.9 1.9 0 0 1 5 3.5z"/>',
+    wa:'<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.3 0 .5s-.2.4-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/>'
+  };
+  function iconLink(icon, href, label){
+    var a = el('a', 'icon ' + icon); a.href = href; a.setAttribute('aria-label', label); a.title = label;
+    a.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[icon] + '</svg>';
+    if(icon === 'wa'){ a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function isPhone(p){ return /^[0-9]{10}$/.test(p); }
+  function button(text, cls, token, move){
+    var b = el('button', cls, text); b.type = 'button'; b.disabled = !!busy[token];
+    b.setAttribute('aria-label', text + ' ' + token);
+    b.addEventListener('click', function(){ act(token, move); });
+    return b;
+  }
+  function when(ms){
+    var d = new Date(ms), o = { hour:'numeric', minute:'2-digit' };
+    if(d.toDateString() !== new Date().toDateString()){ o.day = 'numeric'; o.month = 'short'; }
+    try{ return d.toLocaleString(lang === 'gu' ? 'gu-IN-u-nu-latn' : 'en-IN', o); }catch(e){ return d.toLocaleString(); }
+  }
+
+  function card(o){
+    var c = el('article', 'card' + (o.status === 'ERROR' ? ' failed' : '')), top = el('div', 'top'), a = el('div', 'act'), note = '', good = false;
+    c.dataset.token = o.token;
+    top.appendChild(el('b', '', o.token)); top.appendChild(el('b', '', rupees(o.price))); c.appendChild(top);
+    var what = el('div', 'what'); what.appendChild(el('span', 'ink' + (o.color === 'Colour' ? ' colour' : '')));
+    what.appendChild(el('span', '', [t(o.pages === 1 ? 'page' : 'pages', {n:o.pages}) + ' × ' + t(o.copies === 1 ? 'copy' : 'copies', {n:o.copies}),
+      t(o.color === 'Colour' ? 'colour' : 'bw'), t(o.side === 'Double' ? 'double' : 'single')].join(' · ')));
+    c.appendChild(what);
+    var person = el('div', 'person'); person.appendChild(el('div', 'who', o.phone + ' · ' + when(o.time)));
+    if(isPhone(o.phone)){
+      var k = el('div', 'contact');
+      k.appendChild(iconLink('call', 'tel:+91' + o.phone, t('call') + ' ' + o.phone)); k.appendChild(iconLink('wa', 'https://wa.me/91' + o.phone, 'WhatsApp ' + o.phone));
+      person.appendChild(k);
+    }
+    c.appendChild(person);
+
+    if(o.status === 'WAITING'){
+      note = o.why.split(',').filter(function(w){ return T['why_' + w]; }).map(function(w){ return t('why_' + w, {n:o.pages * o.copies}); }).join(' · ');
+      a.appendChild(button(t('bPrint'), 'pri', o.token, 'print')); a.appendChild(button(t('bReject'), '', o.token, 'reject'));
+    } else if(o.status === 'NEW'){
+      note = t(pcIsOn() ? 'printing' : 'queued');
+      if(!pcIsOn()) a.appendChild(button(t('bReject'), '', o.token, 'reject'));
+    } else if(o.status === 'ERROR'){
+      note = t(o.hasFile ? 'failed' : 'fileGone');
+      if(o.hasFile) a.appendChild(button(t('bRetry'), 'pri', o.token, 'print'));
+      a.appendChild(button(t('bReject'), '', o.token, 'reject'));
+    } else if(o.status === 'PRINTED'){
+      a.appendChild(button(t('bGive'), 'pri', o.token, 'done'));
+    } else {
+      good = o.status === 'DONE'; note = t(good ? 'paid' : 'rejected');
+      if(good || o.hasFile) a.appendChild(button(t('bUndo'), '', o.token, 'undo'));
+    }
+    if(note) c.appendChild(el('div', 'note' + (good ? ' good' : ''), note));
+    c.appendChild(el('div', 'spacer'));                               // keeps the tear lines of neighbouring cards level
+    if(a.childNodes.length) c.appendChild(a);
+    return c;
+  }
+
+  function renderPc(){
+    var on = pcIsOn(), s = data.pcSeen, m = Math.round(s / 60);
+    $('pc').className = on ? 'pc' : 'pc off';
+    $('pc').textContent = on ? t('pcOn') : (s === null ? t('pcNever') : t('pcOff', {t: m < 60 ? t('mins', {n:m}) : t('hours', {n:Math.round(m / 60)})}));
+  }
+
+  function render(){
+    document.querySelectorAll('[data-i]').forEach(function(e){ e.textContent = t(e.dataset.i); });
+    $('langBtn').textContent = lang === 'gu' ? 'English' : 'ગુજરાતી';
+    renderLogin();
+    $('views').hidden = !(session && data && data.owner);
+    document.querySelectorAll('#views button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+    if(!session) return;
+    $('app').hidden = view !== 'orders'; $('report').hidden = view !== 'report';
+    if(view === 'report') renderReport();
+    $('me').textContent = email;
+    $('msg').hidden = !message; $('msg').textContent = message ? t(message.k, message.p) : '';
+
+    var groups = { wait:[], ready:[], done:[] };
+    ((data && data.orders) || []).forEach(function(o){ groups[tabOf(o)].push(o); });
+    // failed prints first, then the longest-waiting customer; the other two lists show the newest first
+    groups.wait.sort(function(a, b){ return (b.status === 'ERROR') - (a.status === 'ERROR') || a.time - b.time; });
+    groups.ready.sort(function(a, b){ return b.time - a.time; });
+    groups.done.sort(function(a, b){ return b.updated - a.updated; });
+
+    document.querySelectorAll('#tabs button').forEach(function(b){
+      var n = groups[b.dataset.tab].length;
+      b.textContent = t(b.dataset.tab);
+      if(data) b.appendChild(el('em', b.dataset.tab === 'wait' && n ? 'hot' : '', n));
+      b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
+    });
+    document.title = (groups.wait.length ? '(' + groups.wait.length + ') ' : '') + t('title') + ' — Sona Xerox';
+
+    var list = $('list'), focus = document.activeElement && list.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+    list.textContent = '';
+    $('pc').hidden = !data;
+    if(!data){ list.appendChild(el('div', 'empty', t('loading'))); return; }
+    renderPc(); $('toRules').setAttribute('aria-label', t('rulesTitle')); $('toRules').title = t('rulesTitle');
+    $('nToday').textContent = data.stats.today;
+    $('nMoney').textContent = rupees(data.stats.collected);
+    $('nReady').textContent = rupees(groups.ready.reduce(function(a, o){ return a + o.price; }, 0));
+    renderRules();
+    groups[tab].forEach(function(o){ list.appendChild(card(o)); });
+    if(!groups[tab].length) list.appendChild(el('div', 'empty', t({ wait:'emptyWait', ready:'emptyReady', done:'emptyDone' }[tab])));
+    if(focus) list.querySelectorAll('button').forEach(function(b){ if(b.getAttribute('aria-label') === focus) b.focus(); });
+  }
+
+  /* ============================================================
+     BUSINESS REPORT  (only for the addresses the backend calls owners)
+     ============================================================ */
+  $('views').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || b.dataset.view === view) return;
+    view = b.dataset.view; render(); window.scrollTo(0, 0);
+    if(view === 'report') loadReport();
+  });
+  $('ranges').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b){ range = b.dataset.range; loadReport(); } });
+
+  function loadReport(){
+    var mine = ++reportBusy, asked = range;
+    reportErr = false; renderReport();
+    staffCall({ action:'report', range:asked === 'year' ? 'year' : Number(asked) })
+      .then(function(out){ if(mine !== reportBusy) return; if(out.ok) report = out; else reportErr = true; })
+      .catch(function(e){ if(mine === reportBusy && !(e && e.handled)) reportErr = true; })
+      .then(function(){ if(mine !== reportBusy) return; reportBusy = 0; if(session && view === 'report') renderReport(); });
+  }
+
+  function num(n){ return Number(n).toLocaleString('en-IN'); }            // 1,25,000
+  function rupees(n){ return '₹' + num(n); }
+  function dateOf(day, o){ o.timeZone = 'UTC'; return new Date(day * 86400000).toLocaleDateString(lang === 'gu' ? 'gu-IN-u-nu-latn' : 'en-IN', o); }
+  function hourName(h){ var x = h % 12 || 12; return x + (h < 12 ? ' AM' : ' PM'); }
+  function hourSpan(h){ return hourName(h) + ' – ' + hourName((h + 1) % 24); }
+  function maxAt(list){ var k = 0; list.forEach(function(v, i){ if(v > list[k]) k = i; }); return k; }
+
+  function delta(now, before, days){
+    if(before === null || !before) return null;                      // nothing to compare with
+    var p = Math.round((now - before) / before * 100), up = p > 0;
+    return el('span', 'delta' + (p ? (up ? ' up' : ' down') : ''), t(p ? (up ? 'vsUp' : 'vsDown') : 'vsSame', {p:Math.abs(p), d:days}));
+  }
+  function stat(label, value, sub, cls){
+    var d = el('div', 'stat' + (cls ? ' ' + cls : '')); d.appendChild(el('span', '', label)); d.appendChild(el('b', '', value));
+    if(sub) d.appendChild(typeof sub === 'string' ? el('div', 'sub', sub) : sub);
+    return d;
+  }
+  function panel(title, cls){ var p = el('section', 'panel ' + cls); if(title) p.appendChild(el('h2', '', title)); return p; }
+  function svg(tag, o){ var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for(var k in o) e.setAttribute(k, o[k]); return e; }
+  // small trend line without numbers: the exact ones are in the table
+  function spark(values){
+    var s = svg('svg', { 'class':'spark', viewBox:'0 0 100 40', preserveAspectRatio:'none', 'aria-hidden':'true' }), max = Math.max.apply(null, values) || 1;
+    var pts = values.map(function(v, i){ return (values.length > 1 ? i / (values.length - 1) * 100 : 50).toFixed(2) + ',' + (38 - v / max * 34).toFixed(2); }).join(' ');
+    s.appendChild(svg('polygon', { points:'0,40 ' + pts + ' 100,40', fill:'#007F9C', opacity:'.1' }));
+    s.appendChild(svg('polyline', { points:pts, fill:'none', stroke:'#007F9C', 'stroke-width':'2', 'stroke-linejoin':'round', 'stroke-linecap':'round', 'vector-effect':'non-scaling-stroke' }));
+    return s;
+  }
+  function splitBar(parts){                                           // [[value, colour]]: shares of one whole
+    var bar = el('div', 'split'), all = parts.reduce(function(a, x){ return a + x[0]; }, 0);
+    bar.setAttribute('aria-hidden', 'true');                          // the names and numbers are written underneath
+    parts.forEach(function(x){ if(!x[0]) return; var share = Math.round(x[0] / all * 100), i = el('i', '', share >= 14 ? share + '%' : ''); i.style.background = x[1]; i.style.flexGrow = x[0]; i.style.flexBasis = '0'; bar.appendChild(i); });
+    return bar;
+  }
+  function kinds(rows){
+    var k = el('div', 'kinds'); rows.forEach(function(r){ var s = stat(r[0], r[1], r[2]); s.style.setProperty('--k', r[3]); k.appendChild(s); });
+    return k;
+  }
+  function table(head, rows){
+    var tb = el('table'), tr = el('tr'); head.forEach(function(h){ tr.appendChild(el('th', '', h)); }); tb.appendChild(tr);
+    rows.forEach(function(r){ tr = el('tr'); r.forEach(function(c){ tr.appendChild(el('td', '', c)); }); tb.appendChild(tr); });
+    return tb;
+  }
+  function niceMax(v, whole){
+    var steps = [1, 2, 4, 5, 10], p = Math.pow(10, Math.floor(Math.log(Math.max(v, 1)) / Math.LN10)), k = 0;
+    while(steps[k] * p < v) k++;
+    var m = steps[k] * p;
+    return whole && m < 2 ? 2 : m;                                    // so that the middle line is a whole number too
+  }
+
+  function placeTip(tip, box, x, y){                                  // above the mark, inside the chart
+    tip.style.left = Math.max(0, Math.min(box.offsetWidth - tip.offsetWidth, x - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = Math.max(-14, y - tip.offsetHeight - 8) + 'px';
+  }
+
+  // weekday x hour map: darker = more orders
+  var STEPS = ['#F1EEE6', '#CFE6EC', '#94C9D6', '#4DA5BA', '#007F9C', '#004E62'];
+  function heatmap(r, from, to, dow, nameOf){
+    var box = el('div', 'heat'), tip = el('div', 'tip'), cells = [], at = -1, n = to - from + 1, max = Math.max.apply(null, r.heat), gap = n > 14 ? 4 : 3;
+    box.style.gridTemplateColumns = 'max-content repeat(' + n + ', minmax(0, 1fr))';
+    dow.forEach(function(k){
+      box.appendChild(el('span', '', nameOf(k, 'short')));
+      for(var h = from; h <= to; h++){
+        var v = r.heat[k * 24 + h], c = el('i'); c.style.background = STEPS[v ? Math.max(1, Math.ceil(v / max * 5)) : 0];
+        c.dataset.name = nameOf(k, 'long') + ', ' + hourSpan(h); c.dataset.v = v; cells.push(c); box.appendChild(c);
+      }
+    });
+    box.appendChild(el('span', ''));
+    for(var h = from; h <= to; h++) box.appendChild(el('span', 'hx', (h - from) % gap ? '' : hourName(h)));
+    function pick(i){
+      if(at >= 0) cells[at].classList.remove('on');
+      at = i; tip.hidden = i < 0; if(i < 0) return;
+      var c = cells[i]; c.classList.add('on');
+      tip.textContent = ''; tip.appendChild(el('b', '', t('nOrders', {n:num(c.dataset.v)}))); tip.appendChild(document.createTextNode(c.dataset.name));
+      placeTip(tip, box, c.offsetLeft + c.offsetWidth / 2, c.offsetTop);
+    }
+    cells.forEach(function(c, i){ c.addEventListener('pointerenter', function(){ pick(i); }); c.addEventListener('pointerdown', function(){ pick(i); }); });
+    box.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse') pick(-1); });
+    box.addEventListener('blur', function(){ pick(-1); });
+    box.addEventListener('keydown', function(e){
+      var d = { ArrowRight:1, ArrowLeft:-1, ArrowDown:n, ArrowUp:-n }[e.key]; if(!d) return;
+      e.preventDefault(); var to = at < 0 ? 0 : at + d; if(to >= 0 && to < cells.length) pick(to);
+    });
+    box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', t('cBusy')); tip.hidden = true; tip.setAttribute('role', 'status');
+    box.appendChild(tip);
+    return box;
+  }
+
+  // column chart: items = [{x: label under the bar ('' = none), name, value, more}]
+  function columns(items, show, title){
+    var plot = el('div', 'plot'), bars = el('div', 'bars'), xs = el('div', 'xs' + (items.length > 10 ? ' many' : '')), tip = el('div', 'tip'), at = -1;
+    var max = niceMax(Math.max.apply(null, items.map(function(i){ return i.value; })), true);
+    [1, .5, 0].forEach(function(f){ var g = el('div', 'grid'); g.style.bottom = f * 100 + '%'; if(!f) g.style.borderTop = '0'; g.appendChild(el('span', '', show(max * f))); bars.appendChild(g); });
+    tip.hidden = true;
+    function pick(i){
+      if(at >= 0) slots[at].classList.remove('on');
+      at = i; tip.hidden = i < 0; if(i < 0) return;
+      var o = items[i], s = slots[i]; s.classList.add('on');
+      tip.textContent = ''; tip.appendChild(el('b', '', show(o.value))); tip.appendChild(document.createTextNode(o.name + (o.more ? ' · ' + o.more : '')));
+      placeTip(tip, plot, bars.offsetLeft + s.offsetLeft + s.offsetWidth / 2, bars.offsetTop + bars.offsetHeight * (1 - o.value / max));
+    }
+    var slots = items.map(function(o, i){
+      var s = el('div', 'slot'), b = el('i'); b.style.height = o.value / max * 100 + '%'; s.appendChild(b); bars.appendChild(s);
+      s.addEventListener('pointerenter', function(){ pick(i); }); s.addEventListener('pointerdown', function(){ pick(i); });
+      xs.appendChild(el('span', '', o.x));
+      return s;
+    });
+    plot.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse') pick(-1); });
+    plot.addEventListener('blur', function(){ pick(-1); });
+    plot.addEventListener('keydown', function(e){
+      var d = { ArrowRight:1, ArrowLeft:-1 }[e.key]; if(!d) return;
+      e.preventDefault(); pick(Math.max(0, Math.min(items.length - 1, at < 0 ? (d > 0 ? 0 : items.length - 1) : at + d)));
+    });
+    plot.tabIndex = 0; plot.setAttribute('role', 'group'); plot.setAttribute('aria-label', title); tip.setAttribute('role', 'status');
+    plot.appendChild(tip); plot.appendChild(bars); plot.appendChild(xs);
+    return plot;
+  }
+
+  // the daily numbers as days, weeks or months, depending on the period
+  function buckets(r){
+    var out = [];
+    r.daily.forEach(function(d, i){
+      var day = r.start + i, D = new Date(day * 86400000);
+      if(!out.length || r.range === 7 || r.range === 30 || (r.range === 91 && i % 7 === 0) || (r.range === 'year' && D.getUTCDate() === 1)){
+        out.push({ day:day, value:0, orders:0, x:'' });
+      }
+      var b = out[out.length - 1]; b.value += d[0]; b.orders += d[1]; b.last = day;
+    });
+    out.forEach(function(b, i){
+      var n = out.length;
+      b.name = r.range === 'year' ? dateOf(b.day, {month:'long', year:'numeric'}) : (b.last > b.day ? dateOf(b.day, {day:'numeric', month:'short'}) + ' – ' + dateOf(b.last, {day:'numeric', month:'short'}) : dateOf(b.day, {weekday:'short', day:'numeric', month:'short'}));
+      b.more = t('nOrders', {n:num(b.orders)});
+      if(r.range === 'year') b.x = i % 2 === (n - 1) % 2 ? dateOf(b.day, {month:'short'}) : '';
+      else if(r.range === 7) b.x = dateOf(b.day, {weekday:'short'});
+      else { var gap = r.range === 30 ? 7 : 4; b.x = (n - 1 - i) % gap === 0 && i >= 1 ? dateOf(b.day, {day:'numeric', month:'short'}) : ''; }
+    });
+    return out;
+  }
+
+  function renderReport(){
+    document.querySelectorAll('#ranges button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.range === range)); });
+    $('repMsg').hidden = !reportErr; $('repMsg').textContent = reportErr ? t('repFail') : '';
+    var box = $('repBody'), r = report;
+    box.className = reportBusy && r ? 'old' : '';
+    if(reportBusy && r && box.childNodes.length) return;              // keep the last report on screen while the next one loads
+    box.textContent = '';
+    if(!r){ if(!reportErr) box.appendChild(el('div', 'empty', t('repLoading'))); return; }
+    var n = r.now, b = r.before || {};
+    if(!n.orders && !n.money && !n.rejected){ box.appendChild(el('div', 'empty', t('repEmpty'))); box.appendChild(el('p', 'hint foot', t('repNote'))); return; }
+
+    // the money, with its chart
+    var bk = buckets(r), best = bk[maxAt(bk.map(function(x){ return x.value; }))], title = t(r.range === 'year' ? 'cMonth' : (r.range === 91 ? 'cWeek' : 'cDay'));
+    var hero = el('section', 'panel wide night hero'), fig = el('div', 'fig'), dm = delta(n.money, r.before && b.money, r.days), det = el('details');
+    fig.appendChild(el('span', '', t('mMoney'))); fig.appendChild(el('b', '', rupees(n.money))); if(dm) fig.appendChild(dm);
+    if(best.value){ var bl = el('div', 'best', t('bestTime') + ': '); bl.appendChild(el('b', '', best.name)); bl.appendChild(document.createTextNode(', ' + rupees(best.value))); fig.appendChild(bl); }
+    hero.appendChild(fig); hero.appendChild(columns(bk, rupees, title));
+    det.appendChild(el('summary', '', t('asTable')));
+    det.appendChild(table([t('hWhen'), t('mOrders'), t('hMoney')], bk.slice().reverse().map(function(x){ return [x.name, num(x.orders), rupees(x.value)]; })));
+    hero.appendChild(det); box.appendChild(hero);
+
+    var g = el('div', 'grid12'), p = panel('', 'c4'), back = n.customers - n.newCustomers;
+    p.appendChild(stat(t('mOrders'), num(n.orders), delta(n.orders, r.before && b.orders, r.days))); p.appendChild(spark(bk.map(function(x){ return x.orders; }))); g.appendChild(p);
+    p = panel('', 'c4'); var keys = el('div', 'sub keys');
+    [['mNew', n.newCustomers, '#007F9C'], ['mBack', back, '#6B675D']].forEach(function(x){ var k = el('span', '', t(x[0], {n:num(x[1])})); k.style.setProperty('--k', x[2]); keys.appendChild(k); });
+    p.appendChild(stat(t('mCust'), num(n.customers), keys)); if(n.customers) p.appendChild(splitBar([[n.newCustomers, '#007F9C'], [back, '#6B675D']])); g.appendChild(p);
+    p = panel('', 'c4 last'); p.appendChild(stat(t('mOpen'), rupees(n.openMoney), t('mOpenSub', {n:num(n.openCount)}))); if(n.openCount) p.appendChild(el('p', 'hint', t('mOpenTip'))); g.appendChild(p);
+    var strip = panel('', 'strip');
+    strip.appendChild(stat(t('mAvg'), n.paid ? rupees(Math.round(n.money / n.paid)) : '–')); strip.appendChild(stat(t('mPaper'), num(n.sheets))); strip.appendChild(stat(t('mRej'), num(n.rejected)));
+    var stack = el('div', 'stack c5');
+
+    if(n.orders){
+      var used = r.hours.map(function(v, h){ return v ? h : -1; }).filter(function(h){ return h >= 0; }), from = Math.min(7, used[0]), to = Math.max(18, used[used.length - 1]);
+      var dow = [1, 2, 3, 4, 5, 6, 0], nameOf = function(k, w){ return dateOf(3 + k, {weekday:w}); };   // day 3 of 1970 was a Sunday
+      p = panel(t('cBusy'), 'c12'); var busyBox = el('div', 'busy'), facts = el('div', 'facts'), map = el('div'), top = maxAt(r.week), scale = el('div', 'scale');
+      facts.appendChild(stat(t('bestDow'), nameOf(top, 'long'), t('dowSub', {n:num(r.week[top])}))); facts.appendChild(stat(t('bestHour'), hourSpan(maxAt(r.hours)), t('nOrders', {n:num(r.hours[maxAt(r.hours)])})));
+      map.appendChild(heatmap(r, from, to, dow, nameOf));
+      scale.appendChild(el('span', '', t('less'))); STEPS.forEach(function(c){ var i = el('i'); i.style.background = c; scale.appendChild(i); }); scale.appendChild(el('span', '', t('more'))); map.appendChild(scale);
+      busyBox.appendChild(facts); busyBox.appendChild(map); p.appendChild(busyBox); g.appendChild(p);
+
+      var A = r.split.bw, C = r.split.colour, sub = function(x){ return t('splitSub', {o:num(x.orders), p:num(x.pages)}); };
+      p = panel(t('cSplit'), ''); if(A.money + C.money) p.appendChild(splitBar([[A.money, '#161513'], [C.money, '#C4006F']]));
+      p.appendChild(kinds([[t('bw'), rupees(A.money), sub(A), '#161513'], [t('colour'), rupees(C.money), sub(C), '#C4006F']])); stack.appendChild(p);
+    }
+    stack.appendChild(strip); g.appendChild(stack);
+    if(r.top.length){
+      p = panel(t('cTop'), 'c7'); var ol = el('ol', 'best5');
+      r.top.forEach(function(w, i){
+        var li = el('li'), who = el('span', 'ph', w.phone); who.appendChild(el('small', '', t('nOrders', {n:num(w.orders)})));
+        li.appendChild(el('span', 'no', i + 1)); li.appendChild(who); li.appendChild(el('span', 'rs', rupees(w.money)));
+        if(isPhone(w.phone)) li.appendChild(iconLink('wa', 'https://wa.me/91' + w.phone, 'WhatsApp ' + w.phone));
+        ol.appendChild(li);
+      });
+      p.appendChild(ol); g.appendChild(p);
+    }
+    box.appendChild(g); box.appendChild(el('p', 'hint foot', t('repNote')));
+  }
+
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b){ tab = b.dataset.tab; render(); } });
+  $('langBtn').addEventListener('click', function(){
+    lang = lang === 'gu' ? 'en' : 'gu'; store(LS_LANG, lang); applyLang();
+    if(!session && window.google && google.accounts) drawGoogle();
+  });
+  function applyLang(){ document.body.dataset.lang = lang; document.documentElement.lang = lang; render(); }
+
+  /* ============================================================
+     START
+     ============================================================ */
+  if(recall(LS_LANG) === 'en') lang = 'en';
+  applyLang();
+  if(session) showApp(); else showLogin();
+})();
+</script>
+</body>
+</html>

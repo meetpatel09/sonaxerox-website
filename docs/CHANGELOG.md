@@ -2,6 +2,14 @@
 
 Newest first. Dates come from git where the file is in the repository, otherwise from when the work was done.
 
+## 2026-12-31 — Staff order screen `/orders/` + backend v3
+* New private page **`/orders/`** (Google sign-in, only the Gmail addresses in the `STAFF_EMAILS` property): **Waiting → Ready → Done**, buttons *Print*, *Reject*, *Paid and given*, *Print again* for a failed print, *Undo*; today's orders and money, shop PC on/off, call / WhatsApp the customer. Refreshes every 15 s while it is on screen. Gujarati and English.
+* **Orders no longer all print by themselves.** Which ones wait for staff is set with switches on the order screen, one per rule: every order, big (limit 5–25 pages), colour, repeat, closed hours, rush. They start as: small B&W prints, the rest waits. `/print/` tells the customer when the order waits.
+* **Business report** on the same page (7 days / 30 days / 3 months / 1 year): money, orders, customers, paper, unpaid prints, busy hours and weekdays, B&W against colour, best customers. Optional `OWNER_EMAILS` property keeps it from other staff. Online orders only.
+* **Fixed:** two orders at the same moment could get the same token; the 30-sheet total, 15 MB and "is it a PDF" were checked only on the page; two old orders with one token were reported to the shop PC for ever.
+* Own values moved from the code to Script properties. **Needs a one-time setup: `backend/README.md`.** The shop PC program does not change.
+* Tests run the real `.gs` files on the computer (`tests/fake_apps_script.mjs`, also a demo: `--demo`). New suite `test_orders`. Not tested: real Google sign-in, real Apps Script, a real phone.
+
 ## 2026-12-12 — new staff tool `/ayushman-card/`
 * Upload the Ayushman (PM-JAY) card PDF → **front** and **back** as two separate PNGs, exactly PVC size (1011×638 px = CR80 at 300 DPI), same editor as `/voter-card/` (sharpen, brightness/contrast, saturation, photo enhance, undo; **Both** downloads the two files). Runs in the browser, nothing uploaded.
 * The card in the PDF is ~2:1, wider than PVC (1.59:1): it is **stretched** to fill the PVC card (owner's choice).

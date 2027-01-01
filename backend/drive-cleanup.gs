@@ -2,13 +2,14 @@
  * SONA XEROX — DRIVE AUTO-CLEANUP (add-on to your existing script)
  * -----------------------------------------------------------------
  * Deletes order PDFs from Google Drive 24 hours after the order,
- * once they are PRINTED (or ERROR). Orders still waiting as NEW
- * are NEVER deleted — so nothing is lost if the shop PC was off.
+ * once they are finished (PRINTED, DONE, REJECTED or ERROR).
+ * Orders still open (WAITING or NEW) are NEVER deleted — so nothing
+ * is lost if the shop PC was off.
  *
  * HOW TO ADD (no redeploy needed):
  *   1. Open your project at script.google.com
- *   2. Paste this whole file BELOW your existing code (do not
- *      replace anything — this only ADDS a new function)
+ *   2. Paste this whole file BELOW orders-backend.gs (if an older
+ *      copy of cleanupOldDriveFiles is there, replace it)
  *   3. Save (Ctrl+S)
  *   4. Left sidebar -> Triggers (alarm-clock icon) -> Add Trigger:
  *        - Function to run:        cleanupOldDriveFiles
@@ -30,30 +31,24 @@ var CLEANUP_AFTER_HOURS = 24;
 
 function cleanupOldDriveFiles() {
   var sheet = getOrdersSheet_();
-  var last = sheet.getLastRow();
-  if (last < 2) return;
+  var cutoff = Date.now() - CLEANUP_AFTER_HOURS * 3600 * 1000;
+  var finished = ['PRINTED', 'ERROR', 'DONE', 'REJECTED'];
 
-  var cutoff = new Date(Date.now() - CLEANUP_AFTER_HOURS * 3600 * 1000);
-  var rows = sheet.getRange(2, 1, last - 1, 10).getValues();
+  allRows_(sheet).forEach(function (o) {
+    if (!o.fileId || !o.time || o.time >= cutoff || finished.indexOf(o.status) === -1) return;
 
-  for (var i = 0; i < rows.length; i++) {
-    var orderTime = rows[i][0];   // col A: Time
-    var fileId = rows[i][8];      // col I: File ID
-    var status = String(rows[i][9] || ''); // col J: Status
-
-    var isDone = status === 'PRINTED' || status === 'ERROR';
-    var isOld = orderTime instanceof Date && orderTime < cutoff;
-
-    if (isDone && isOld && fileId) {
-      try {
-        DriveApp.getFileById(fileId).setTrashed(true);
-        sheet.getRange(i + 2, 10).setValue(status + ' (file deleted)');
-        sheet.getRange(i + 2, 9).setValue('');   // clear File ID
-      } catch (e) {
-        // file already gone or inaccessible — mark it anyway
-        sheet.getRange(i + 2, 10).setValue(status + ' (file deleted)');
-        sheet.getRange(i + 2, 9).setValue('');
-      }
+    // look again inside the lock: staff may have tapped a button on this order a moment ago
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(20000)) return;                          // busy: the next hourly run takes it
+    try {
+      var status = String(sheet.getRange(o.row, 10).getValue());
+      if (String(sheet.getRange(o.row, 2).getValue()) !== o.token || finished.indexOf(status) === -1) return;
+      try { DriveApp.getFileById(o.fileId).setTrashed(true); } catch (e) {}   // already gone: still mark it
+      sheet.getRange(o.row, 10).setValue(status + ' (file deleted)');
+      sheet.getRange(o.row, 9).setValue('');                   // clear File ID
+      SpreadsheetApp.flush();
+    } finally {
+      lock.releaseLock();
     }
-  }
+  });
 }
